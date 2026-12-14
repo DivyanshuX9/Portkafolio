@@ -134,7 +134,7 @@ const experienceSections: ExperienceSection[] = [
         meta: "2024 — Present · Production, Hackathon & Capstone Systems",
         badge: "8 Systems",
         blurb:
-          "Shipped end-to-end systems across local-first AIOps (LogPulse / LogAgent), edge clinical RAG (NabhaSIH on Cloudflare Vectorize & LangChain), transport aggregation (RideHub + Android APK), weather-adaptive computer vision, blockchain security (RBAC-DocEncryption), and clinical biomechanics.",
+          "Shipped end-to-end systems across multi-agent AIOps (LogPulse with LangGraph, Drain3 & FastAPI), edge clinical RAG (NabhaSIH on Cloudflare Vectorize & LangChain), transport aggregation (RideHub + Android APK), weather-adaptive computer vision, blockchain security (RBAC-DocEncryption), and clinical biomechanics.",
       },
     ],
   },

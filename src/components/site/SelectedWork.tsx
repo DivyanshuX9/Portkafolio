@@ -58,16 +58,16 @@ const allProjectsList: Project[] = [
     year: "2026",
     tag: "AIOps · Multi-Agent Log Intelligence",
     category: "ds",
-    name: "LogPulse (LogAgent) — Predictive Incident Intelligence",
+    name: "LogPulse — Predictive Incident Intelligence",
     summary:
-      "Local-first predictive incident intelligence platform built for the Bosch Hackathon. Ingests OpenStack, Hadoop, Proxifier, and custom logs via Drain3 template mining, detects time-window anomalies with Isolation Forest and failure forecasting, correlates root-cause graphs in NetworkX, and runs 5 specialized AIOps agents with mutex-locked sequential local LLMs (qwen3:1.7b + gemma3:1b via Ollama for 4 GB VRAM) plus FastAPI, SQLite, and a Streamlit/Plotly dashboard.",
-    stack: ["Python", "Drain3", "Isolation Forest", "NetworkX", "Ollama", "FastAPI", "Streamlit"],
-    metric: { value: "5 Agents", label: "Local-First AIOps" },
-    github: "https://github.com/DivyanshuX9/LogAgent",
+      "Multi-agent AIOps predictive incident intelligence platform built for the Bosch Hackathon. Parses BGL and OpenStack logs with Drain3 template mining into Parquet datasets, orchestrates a 4-agent LangGraph pipeline (Sentinel detection, Skeptic evidence trial, Oracle NetworkX root-cause & LightGBM/statsmodels time-to-failure forecasting, Advisor PII-redacted Gemini Q&A), and ships with FastAPI, React + React Flow web UI, Streamlit/Plotly dashboard, and Docker Compose.",
+    stack: ["Python", "LangGraph", "Drain3", "LightGBM", "NetworkX", "FastAPI", "React"],
+    metric: { value: "4 Agents", label: "LangGraph AIOps" },
+    github: "https://github.com/DivyanshuX9/LogPulse",
     image:
       "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
     side: "left",
-    note: "Verified with 15/15 passing pytest unit & integration tests",
+    note: "Sentinel → Skeptic → Oracle → Advisor architecture with deterministic & Gemini modes",
   },
   {
     num: "04",

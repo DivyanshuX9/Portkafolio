@@ -20,13 +20,13 @@ type Entry = {
 const entries: Entry[] = [
   {
     date: "Dec 2026",
-    title: "LogPulse (LogAgent) — Predictive Incident Intelligence",
-    location: "Bosch Hackathon · AIOps & Local LLMs",
+    title: "LogPulse — Predictive Incident Intelligence",
+    location: "Bosch Hackathon · LangGraph AIOps",
     tag: "AI",
-    badge: "5 Agents · AIOps",
-    body: "Built a local-first predictive incident intelligence platform ingesting OpenStack, Hadoop, and Proxifier logs with Drain3 template mining, Isolation Forest anomaly detection, NetworkX root-cause graphs, and mutex-locked sequential local LLMs (qwen3:1.7b + gemma3:1b via Ollama) backed by FastAPI, SQLite, and a Streamlit/Plotly dashboard (15/15 passing pytest tests).",
+    badge: "4 Agents · LangGraph",
+    body: "Built a multi-agent predictive incident intelligence platform analyzing BGL and OpenStack logs with Drain3 template mining, Parquet pipelines, NetworkX root-cause correlation, LightGBM/statsmodels failure forecasting, and a 4-agent LangGraph workflow (Sentinel, Skeptic, Oracle, Advisor) served via FastAPI, React + React Flow, Streamlit/Plotly, and Docker Compose.",
     links: [
-      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/LogAgent" },
+      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/LogPulse" },
       { label: "View in Projects", href: "/projects#work" },
     ],
   },
