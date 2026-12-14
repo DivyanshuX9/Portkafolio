@@ -25,11 +25,16 @@ function readStoredPreference(): Preference {
 }
 
 export function SeasonProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreference] = useState<Preference>(() => readStoredPreference());
-  const [systemSeason, setSystemSeason] = useState<Season>(() => getSystemSeason());
+  const [preference, setPreference] = useState<Preference>("system");
+  const [systemSeason, setSystemSeason] = useState<Season>("light");
   const season = preference === "system" ? systemSeason : preference;
 
   useEffect(() => {
+    const stored = readStoredPreference();
+    if (stored !== "system") {
+      setPreference(stored);
+    }
+    setSystemSeason(getSystemSeason());
     document.documentElement.dataset.themeReady = "true";
   }, []);
 

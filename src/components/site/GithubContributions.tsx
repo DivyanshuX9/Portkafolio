@@ -179,36 +179,20 @@ const defaultBadges: BadgeItem[] = [
 export function GithubContributions() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  const initialProfileEntry = useMemo(() => {
-    const local = getLocalCacheEntry<{ profile: GitHubProfile; stars: number }>(
-      `gh_profile_${githubUsername}`,
-      ONE_HOUR_MS,
-    );
-    if (local) return local;
-    return {
-      data: {
-        profile: githubCacheSnapshot.profile as unknown as GitHubProfile,
-        stars: githubCacheSnapshot.stars,
-      },
-      at: githubCacheSnapshot.timestamp ?? 0,
-    };
-  }, []);
+  const initialProfile = useMemo(
+    () => ({
+      profile: githubCacheSnapshot.profile as unknown as GitHubProfile,
+      stars: githubCacheSnapshot.stars,
+    }),
+    [],
+  );
 
-  const initialProfile = initialProfileEntry.data;
+  const initialContributions = useMemo(
+    () => githubCacheSnapshot.contributions as unknown as ContributionResponse,
+    [],
+  );
 
-  const initialContribEntry = useMemo(() => {
-    const local = getLocalCacheEntry<ContributionResponse>(
-      `gh_contrib_${githubUsername}`,
-      ONE_HOUR_MS,
-    );
-    if (local) return local;
-    return {
-      data: githubCacheSnapshot.contributions as unknown as ContributionResponse,
-      at: githubCacheSnapshot.timestamp ?? 0,
-    };
-  }, []);
-
-  const initialContributions = initialContribEntry.data;
+  const snapshotUpdatedAt = githubCacheSnapshot.timestamp ?? 0;
 
   const badgesList: BadgeItem[] = useMemo(() => {
     const cachedBadges = (
@@ -314,7 +298,7 @@ export function GithubContributions() {
       }
     },
     initialData: initialProfile,
-    initialDataUpdatedAt: initialProfileEntry.at,
+    initialDataUpdatedAt: snapshotUpdatedAt,
     staleTime: ONE_HOUR_MS,
     gcTime: ONE_DAY_MS,
     refetchInterval: false,
@@ -367,7 +351,7 @@ export function GithubContributions() {
       }
     },
     initialData: initialContributions,
-    initialDataUpdatedAt: initialContribEntry.at,
+    initialDataUpdatedAt: snapshotUpdatedAt,
     staleTime: ONE_HOUR_MS,
     gcTime: ONE_DAY_MS,
     refetchInterval: false,
@@ -377,9 +361,12 @@ export function GithubContributions() {
     retry: 0,
   });
 
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   const profile = data?.profile;
   const updatedLabel =
-    dataUpdatedAt && dataUpdatedAt > 0
+    mounted && dataUpdatedAt && dataUpdatedAt > 0
       ? formatDistanceToNow(dataUpdatedAt, { addSuffix: true })
       : "today";
   const name = profile?.name ?? githubUsername;
@@ -390,9 +377,6 @@ export function GithubContributions() {
   const sinceYear = profile ? new Date(profile.created_at).getFullYear() : 0;
   const followers = profile?.followers ?? 0;
   const stars = data?.stars ?? 0;
-
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   const graph = useMemo(() => {
     if (!mounted) {
