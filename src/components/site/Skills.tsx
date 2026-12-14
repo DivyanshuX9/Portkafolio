@@ -35,12 +35,7 @@ const Logo = {
         strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <path
-        d="M14 17l4 4m0-4l-4 4"
-        stroke="#38BDF8"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
+      <path d="M14 17l4 4m0-4l-4 4" stroke="#38BDF8" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   ),
   r_lang: (
@@ -54,10 +49,7 @@ const Logo = {
   ),
   cpp: (
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
-      <polygon
-        points="12,2 21.5,7.5 21.5,18.5 12,24 2.5,18.5 2.5,7.5"
-        fill="#00599C"
-      />
+      <polygon points="12,2 21.5,7.5 21.5,18.5 12,24 2.5,18.5 2.5,7.5" fill="#00599C" />
       <path
         d="M10.8 15.6c-2 0-3.6-1.6-3.6-3.6s1.6-3.6 3.6-3.6c1.1 0 2.1.5 2.7 1.3l-1.3 1c-.3-.5-.8-.8-1.4-.8-1.2 0-2.1 1-2.1 2.1s1 2.1 2.1 2.1c.6 0 1.1-.3 1.4-.8l1.3 1c-.6.8-1.6 1.3-2.7 1.3z"
         fill="#fff"
@@ -109,15 +101,7 @@ const Logo = {
   react: (
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
       <circle cx="12" cy="12" r="2.1" fill="#61DAFB" />
-      <ellipse
-        cx="12"
-        cy="12"
-        rx="10"
-        ry="3.8"
-        stroke="#61DAFB"
-        strokeWidth="1.2"
-        fill="none"
-      />
+      <ellipse cx="12" cy="12" rx="10" ry="3.8" stroke="#61DAFB" strokeWidth="1.2" fill="none" />
       <ellipse
         cx="12"
         cy="12"
@@ -148,14 +132,8 @@ const Logo = {
   nodejs: (
     // Official Node.js Brand Vector (Hexagon + stylized interior)
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
-      <path
-        d="M12 2l8.8 5.1v10.2L12 22.4l-8.8-5.1V7.1L12 2z"
-        fill="#339933"
-      />
-      <path
-        d="M12 4.1l6.7 3.9v7.8L12 19.7l-6.7-3.9V8L12 4.1z"
-        fill="#43853D"
-      />
+      <path d="M12 2l8.8 5.1v10.2L12 22.4l-8.8-5.1V7.1L12 2z" fill="#339933" />
+      <path d="M12 4.1l6.7 3.9v7.8L12 19.7l-6.7-3.9V8L12 4.1z" fill="#43853D" />
       <path
         d="M12.5 8.2c-.4-.2-.9-.3-1.4-.3-1.2 0-2.1.8-2.1 2.2v4.8h1.4v-4.5c0-.6.4-1 1-1 .4 0 .8.1 1.1.3v-1.5z"
         fill="#fff"
@@ -196,18 +174,8 @@ const Logo = {
       />
       <circle cx="8.5" cy="9.5" r="1.2" fill="#fff" />
       <circle cx="8.5" cy="9.5" r="0.6" fill="#1E293B" />
-      <path
-        d="M11 13c1.5 1.5 4.5 2 6.5.5"
-        stroke="#fff"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M13 8.5c2 0 4 .8 5 2.2"
-        stroke="#64B5F6"
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
+      <path d="M11 13c1.5 1.5 4.5 2 6.5.5" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M13 8.5c2 0 4 .8 5 2.2" stroke="#64B5F6" strokeWidth="1" strokeLinecap="round" />
     </svg>
   ),
   tensorflow: (
@@ -221,14 +189,8 @@ const Logo = {
   scikitlearn: (
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
       <circle cx="12" cy="12" r="10" fill="#F7931E" />
-      <path
-        d="M6 12c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6z"
-        fill="#fff"
-      />
-      <path
-        d="M9 12c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3-3-1.3-3-3z"
-        fill="#3499CD"
-      />
+      <path d="M6 12c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6z" fill="#fff" />
+      <path d="M9 12c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3-3-1.3-3-3z" fill="#3499CD" />
       <circle cx="15.5" cy="8.5" r="1.5" fill="#F7931E" />
     </svg>
   ),
@@ -254,10 +216,7 @@ const Logo = {
   xgboost: (
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
       <rect width="24" height="24" rx="4" fill="#189AB4" />
-      <path
-        d="M6 18L11 6h2.5L8.5 18H6zm6.5 0L17.5 6H20L15 18h-2.5z"
-        fill="#fff"
-      />
+      <path d="M6 18L11 6h2.5L8.5 18H6zm6.5 0L17.5 6H20L15 18h-2.5z" fill="#fff" />
       <circle cx="12" cy="12" r="1.8" fill="#FFD700" />
     </svg>
   ),
@@ -293,20 +252,14 @@ const Logo = {
       <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" fill="#4DABCF" />
       <path d="M12 2L3 7l9 5 9-5-9-5z" fill="#013243" opacity="0.3" />
       <path d="M12 12v10l9-5V7l-9 5z" fill="#013243" opacity="0.15" />
-      <path
-        d="M7.5 9v6l3-1.8V7.2L7.5 9zm6-3.6v6l3-1.8V3.6l-3 1.8z"
-        fill="#fff"
-      />
+      <path d="M7.5 9v6l3-1.8V7.2L7.5 9zm6-3.6v6l3-1.8V3.6l-3 1.8z" fill="#fff" />
     </svg>
   ),
   keras: (
     // Official Keras Red Square with Stylized "K"
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
       <rect width="24" height="24" rx="3.5" fill="#D00000" />
-      <path
-        d="M6 5h3v14H6V5zm8.5 0h3.2L12.5 11l5.5 8H14.5l-4-6 4-8z"
-        fill="#fff"
-      />
+      <path d="M6 5h3v14H6V5zm8.5 0h3.2L12.5 11l5.5 8H14.5l-4-6 4-8z" fill="#fff" />
     </svg>
   ),
   pytorch: (
@@ -322,12 +275,7 @@ const Logo = {
   statsmodels: (
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
       <rect width="24" height="24" rx="3.5" fill="#1E3A8A" />
-      <path
-        d="M4 18c3-1 5-9 8-9s5 8 8 7"
-        stroke="#38BDF8"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
+      <path d="M4 18c3-1 5-9 8-9s5 8 8 7" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
       <circle cx="7" cy="14" r="1.3" fill="#FACC15" />
       <circle cx="12" cy="9" r="1.3" fill="#FACC15" />
       <circle cx="17" cy="13" r="1.3" fill="#FACC15" />
@@ -566,18 +514,68 @@ const Logo = {
   aes: (
     // Modern AES-256 Security Cryptographic Shield
     <svg viewBox="0 0 24 24" className="size-full" fill="none">
-      <path
-        d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z"
-        fill="#059669"
-      />
+      <path d="M12 2L4 5v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V5l-8-3z" fill="#059669" />
       <rect x="9" y="11" width="6" height="5" rx="1" fill="#fff" />
+      <path d="M10 11V9a2 2 0 1 1 4 0v2" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="12" cy="13.5" r="0.8" fill="#059669" />
+    </svg>
+  ),
+  langchain: (
+    <svg viewBox="0 0 24 24" className="size-full" fill="none">
+      <rect width="24" height="24" rx="4" fill="#1C3C3C" />
       <path
-        d="M10 11V9a2 2 0 1 1 4 0v2"
-        stroke="#fff"
-        strokeWidth="1.5"
+        d="M8.5 14.5a3 3 0 0 1 0-4.24l2.12-2.12a3 3 0 0 1 4.24 4.24l-.7.7"
+        stroke="#34D399"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <circle cx="12" cy="13.5" r="0.8" fill="#059669" />
+      <path
+        d="M15.5 9.5a3 3 0 0 1 0 4.24l-2.12 2.12a3 3 0 0 1-4.24-4.24l.7-.7"
+        stroke="#A7F3D0"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  ),
+  graphql: (
+    <svg viewBox="0 0 24 24" className="size-full" fill="none">
+      <polygon
+        points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"
+        stroke="#E10098"
+        strokeWidth="1.5"
+        fill="none"
+      />
+      <polygon points="12,3 19.8,16.5 4.2,16.5" stroke="#E10098" strokeWidth="1.2" fill="none" />
+      <circle cx="12" cy="3" r="1.6" fill="#E10098" />
+      <circle cx="19.8" cy="7.5" r="1.6" fill="#E10098" />
+      <circle cx="19.8" cy="16.5" r="1.6" fill="#E10098" />
+      <circle cx="12" cy="21" r="1.6" fill="#E10098" />
+      <circle cx="4.2" cy="16.5" r="1.6" fill="#E10098" />
+      <circle cx="4.2" cy="7.5" r="1.6" fill="#E10098" />
+    </svg>
+  ),
+  cloudflare: (
+    <svg viewBox="0 0 24 24" className="size-full" fill="none">
+      <path
+        d="M17.5 18H7.2a4.2 4.2 0 0 1-.4-8.38A5.5 5.5 0 0 1 17.3 8.8 3.6 3.6 0 0 1 17.5 18Z"
+        fill="#F38020"
+      />
+      <path d="M16.5 18h2.6a2.4 2.4 0 0 0 .2-4.8h-.5" fill="#FAAE40" />
+    </svg>
+  ),
+  ollama: (
+    <svg viewBox="0 0 24 24" className="size-full" fill="none">
+      <rect width="24" height="24" rx="5" fill="#18181B" />
+      <circle cx="12" cy="12" r="6" fill="#FAFAFA" />
+      <circle cx="10" cy="11.5" r="1" fill="#18181B" />
+      <circle cx="14" cy="11.5" r="1" fill="#18181B" />
+      <path d="M10.5 14.2c.8.6 2.2.6 3 0" stroke="#18181B" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  ),
+  streamlit: (
+    <svg viewBox="0 0 24 24" className="size-full" fill="none">
+      <path d="M12 4L4 14h16L12 4Z" fill="#FF4B4B" />
+      <path d="M12 10l-5.5 7h11L12 10Z" fill="#FF8F8F" />
     </svg>
   ),
 };
@@ -609,20 +607,22 @@ const categories = [
       { name: "Node.js", logo: "nodejs" },
       { name: "Express.js", logo: "express" },
       { name: "FastAPI", logo: "fastapi" },
+      { name: "GraphQL", logo: "graphql" },
       { name: "PostgreSQL", logo: "postgresql" },
     ],
   },
   {
     title: "AI & Data Science",
     eyebrow: "ML / AI",
-    blurb:
-      "Modeling, feature work, and the tooling around practical ML systems.",
+    blurb: "Modeling, feature work, and the tooling around practical ML systems.",
     skills: [
       { name: "TensorFlow", logo: "tensorflow" },
       { name: "Scikit-learn", logo: "scikitlearn" },
       { name: "Pandas", logo: "pandas" },
       { name: "OpenCV", logo: "opencv" },
       { name: "XGBoost", logo: "xgboost" },
+      { name: "LangChain", logo: "langchain" },
+      { name: "Ollama", logo: "ollama" },
       { name: "Gemini API", logo: "gemini" },
       { name: "NumPy", logo: "numpy" },
       { name: "Keras", logo: "keras" },
@@ -633,23 +633,23 @@ const categories = [
   {
     title: "Visualization",
     eyebrow: "Charts",
-    blurb:
-      "How I turn data and experiments into something readable at a glance.",
+    blurb: "How I turn data and experiments into something readable at a glance.",
     skills: [
       { name: "Matplotlib", logo: "matplotlib" },
       { name: "Seaborn", logo: "seaborn" },
       { name: "Plotly", logo: "plotly" },
+      { name: "Streamlit", logo: "streamlit" },
       { name: "Tableau", logo: "tableau" },
     ],
   },
   {
     title: "Tools & Infra",
     eyebrow: "DevOps",
-    blurb:
-      "The supporting stack for shipping, debugging, and keeping projects reproducible.",
+    blurb: "The supporting stack for shipping, debugging, and keeping projects reproducible.",
     skills: [
       { name: "Git", logo: "git" },
       { name: "Docker", logo: "docker" },
+      { name: "Cloudflare Workers", logo: "cloudflare" },
       { name: "Linux", logo: "linux" },
       { name: "Twilio", logo: "twilio" },
       { name: "AES-256", logo: "aes" },
@@ -681,9 +681,8 @@ export function Skills() {
         <div className="mt-8 max-w-6xl sm:mt-10">
           <Reveal>
             <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              A compact view of the stack behind the portfolio: language work,
-              app frameworks, model tooling, data viz, and the infra that keeps
-              everything reproducible.
+              A compact view of the stack behind the portfolio: language work, app frameworks, model
+              tooling, data viz, and the infra that keeps everything reproducible.
             </p>
           </Reveal>
 
@@ -708,7 +707,7 @@ export function Skills() {
                       <li key={skill.name}>
                         <span className="group inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-2.5 py-1.5 text-xs text-foreground transition-all duration-300 hover:border-foreground/30 hover:bg-ink-deep hover:text-background sm:px-3 sm:py-2 sm:text-[13px]">
                           <span className="flex size-4.5 sm:size-5 shrink-0 items-center justify-center [&_svg]:size-full">
-                            {Logo[skill.logo]}
+                            {(Logo as Record<string, React.ReactNode>)[skill.logo]}
                           </span>
                           <span className="whitespace-nowrap font-medium tracking-tight">
                             {skill.name}

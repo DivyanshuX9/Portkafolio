@@ -1,16 +1,6 @@
-import {
-    useCallback,
-    useEffect,
-    useMemo,
-    useState,
-    type ReactNode,
-} from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import {
-    SeasonCtx,
-    type Season,
-    type SeasonContextValue,
-} from "./season-context";
+import { SeasonCtx, type Season, type SeasonContextValue } from "./season-context";
 
 type Preference = Season | "system";
 
@@ -21,9 +11,7 @@ const SEASONS: { id: Season; label: string; hint: string }[] = [
 
 function getSystemSeason(): Season {
   if (typeof window === "undefined") return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function readStoredPreference(): Preference {
@@ -37,12 +25,8 @@ function readStoredPreference(): Preference {
 }
 
 export function SeasonProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreference] = useState<Preference>(() =>
-    readStoredPreference(),
-  );
-  const [systemSeason, setSystemSeason] = useState<Season>(() =>
-    getSystemSeason(),
-  );
+  const [preference, setPreference] = useState<Preference>(() => readStoredPreference());
+  const [systemSeason, setSystemSeason] = useState<Season>(() => getSystemSeason());
   const season = preference === "system" ? systemSeason : preference;
 
   useEffect(() => {
@@ -51,8 +35,7 @@ export function SeasonProvider({ children }: { children: ReactNode }) {
 
   const applyPreference = useCallback(
     (nextPreference: Preference, event?: React.MouseEvent | MouseEvent) => {
-      const nextSeason =
-        nextPreference === "system" ? systemSeason : nextPreference;
+      const nextSeason = nextPreference === "system" ? systemSeason : nextPreference;
 
       if (
         typeof document.startViewTransition === "function" &&

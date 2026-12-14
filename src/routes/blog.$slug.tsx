@@ -2,13 +2,7 @@ import { BlogStoryCompanion } from "@/components/site/BlogStoryCompanion";
 import { SectionHeader } from "@/components/site/SectionHeader";
 import { blogPosts } from "@/content/blogPosts";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import {
-    ArrowUp,
-    List,
-    Play,
-    Share2,
-    Volume2
-} from "lucide-react";
+import { ArrowUp, List, Play, Share2, Volume2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -103,8 +97,7 @@ function tokenize(md: string): Token[] {
     if (headingMatch) {
       const level = headingMatch[1].length;
       const text = headingMatch[2].trim();
-      const type =
-        level === 1 ? "h1" : level === 2 ? "h2" : level === 3 ? "h3" : "h4";
+      const type = level === 1 ? "h1" : level === 2 ? "h2" : level === 3 ? "h3" : "h4";
       tokens.push({ type, text, id: slugify(text) });
       i++;
       continue;
@@ -152,11 +145,7 @@ function tokenize(md: string): Token[] {
         });
 
       const rows: string[][] = [];
-      while (
-        i < lines.length &&
-        lines[i].trim().startsWith("|") &&
-        lines[i].trim().endsWith("|")
-      ) {
+      while (i < lines.length && lines[i].trim().startsWith("|") && lines[i].trim().endsWith("|")) {
         const rowCells = lines[i]
           .trim()
           .slice(1, -1)
@@ -271,9 +260,7 @@ function MathInline({ latex }: { latex: string }) {
 }
 
 function Inline({ text }: { text: string }) {
-  const parts = text.split(
-    /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\$[^$\n]+\$|\n)/g,
-  );
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\$[^$\n]+\$|\n)/g);
 
   return (
     <>
@@ -503,10 +490,7 @@ function MarkdownArticle({ content }: { content: string }) {
                   </thead>
                   <tbody className="divide-y divide-border/40">
                     {tok.rows.map((row, ri) => (
-                      <tr
-                        key={ri}
-                        className="hover:bg-foreground/[0.03] transition-colors"
-                      >
+                      <tr key={ri} className="hover:bg-foreground/[0.03] transition-colors">
                         {row.map((cell, ci) => {
                           const align = tok.alignments[ci] || "left";
                           return (
@@ -527,10 +511,7 @@ function MarkdownArticle({ content }: { content: string }) {
             );
           case "p":
             return (
-              <p
-                key={i}
-                className="py-2.5 text-[15px] leading-[1.82] text-foreground/85"
-              >
+              <p key={i} className="py-2.5 text-[15px] leading-[1.82] text-foreground/85">
                 <Inline text={tok.text} />
               </p>
             );
@@ -735,23 +716,28 @@ function BlogPostPage() {
   }, [headings]);
 
   // Trigger floating reaction burst
-  const handleReaction = useCallback((e: React.MouseEvent) => {
-    const newCount = claps + 1;
-    setClaps(newCount);
-    try {
-      localStorage.setItem(`blog_claps_${post.slug}`, String(newCount));
-    } catch {}
+  const handleReaction = useCallback(
+    (e: React.MouseEvent) => {
+      const newCount = claps + 1;
+      setClaps(newCount);
+      try {
+        localStorage.setItem(`blog_claps_${post.slug}`, String(newCount));
+      } catch {
+        // ignore
+      }
 
-    const emojis = ["👏", "✨", "💡", "❤️", "🔥", "🚀"];
-    const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
-    const id = Date.now() + Math.random();
-    const offsetX = (Math.random() - 0.5) * 40;
+      const emojis = ["👏", "✨", "💡", "❤️", "🔥", "🚀"];
+      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+      const id = Date.now() + Math.random();
+      const offsetX = (Math.random() - 0.5) * 40;
 
-    setParticles((prev) => [...prev, { id, emoji: randomEmoji, x: offsetX }]);
-    setTimeout(() => {
-      setParticles((prev) => prev.filter((p) => p.id !== id));
-    }, 1200);
-  }, [claps, post.slug]);
+      setParticles((prev) => [...prev, { id, emoji: randomEmoji, x: offsetX }]);
+      setTimeout(() => {
+        setParticles((prev) => prev.filter((p) => p.id !== id));
+      }, 1200);
+    },
+    [claps, post.slug],
+  );
 
   // Copy share link
   const handleShare = () => {
@@ -768,7 +754,6 @@ function BlogPostPage() {
 
   return (
     <div className="relative min-h-dvh bg-background text-foreground transition-colors duration-700">
-      
       {/* Top Reading Progress Bar */}
       <div className="fixed left-0 top-0 z-[60] h-[3px] w-full bg-border/40 backdrop-blur-xs">
         <div
@@ -778,7 +763,10 @@ function BlogPostPage() {
       </div>
 
       {/* Floating Ambient Cosmic Mesh (Background Drifting Orbs) */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0 select-none" aria-hidden>
+      <div
+        className="pointer-events-none fixed inset-0 overflow-hidden z-0 select-none"
+        aria-hidden
+      >
         <motion.div
           animate={{
             x: [0, 28, 0],
@@ -853,14 +841,17 @@ function BlogPostPage() {
 
       {/* Main Content */}
       <main className="relative z-10 mx-auto w-full max-w-5xl pt-24 pb-20">
-        
         {/* Top Breadcrumb & Return Bar */}
         <div className="container-edge">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
             <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-              <Link to="/" className="transition-colors hover:text-foreground">Home</Link>
+              <Link to="/" className="transition-colors hover:text-foreground">
+                Home
+              </Link>
               <span className="opacity-40">/</span>
-              <Link to="/blog" className="transition-colors hover:text-foreground">Blog</Link>
+              <Link to="/blog" className="transition-colors hover:text-foreground">
+                Blog
+              </Link>
               <span className="opacity-40">/</span>
               <span className="font-semibold text-foreground truncate max-w-[170px] sm:max-w-[280px]">
                 {post.title}
@@ -952,7 +943,8 @@ function BlogPostPage() {
                   Enjoyed this article?
                 </h3>
                 <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto">
-                  Give it a quick clap, share it with colleagues, or book a 1-on-1 session to dive deeper into the code.
+                  Give it a quick clap, share it with colleagues, or book a 1-on-1 session to dive
+                  deeper into the code.
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
@@ -1036,7 +1028,6 @@ function BlogPostPage() {
             className="fixed bottom-20 md:bottom-8 right-3 sm:right-6 z-40 max-w-[calc(100vw-1.5rem)]"
           >
             <div className="flex items-center gap-1.5 sm:gap-2.5 rounded-full border border-border/80 bg-background/90 px-2 sm:px-3 py-1.5 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-150">
-              
               {/* Circular Progress Ring */}
               <div className="relative flex size-7 sm:size-8 items-center justify-center shrink-0">
                 <svg className="size-7 sm:size-8 -rotate-90" viewBox="0 0 36 36">

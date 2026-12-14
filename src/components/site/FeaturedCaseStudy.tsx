@@ -26,10 +26,7 @@ const chapters = [
 
 export function FeaturedCaseStudy() {
   return (
-    <section
-      id="case-study"
-      className="relative mt-40 bg-ink-deep py-28 text-background md:py-40"
-    >
+    <section id="case-study" className="relative mt-40 bg-ink-deep py-28 text-background md:py-40">
       <div className="container-edge">
         <Reveal>
           <div className="flex items-baseline justify-between border-t border-background/20 pt-6">
@@ -52,9 +49,9 @@ export function FeaturedCaseStudy() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-12 max-w-xl text-xl leading-[1.55] opacity-80">
-                A study in restraint: how a three-person team replaced eleven
-                dashboards with one writeable surface and earned the trust of
-                operators who'd seen the promise broken before.
+                A study in restraint: how a three-person team replaced eleven dashboards with one
+                writeable surface and earned the trust of operators who'd seen the promise broken
+                before.
               </p>
             </Reveal>
           </div>
@@ -87,9 +84,7 @@ export function FeaturedCaseStudy() {
                     <h3 className="font-display text-base font-medium uppercase tracking-[0.18em]">
                       {c.label}
                     </h3>
-                    <p className="mt-4 text-[15px] leading-relaxed opacity-80">
-                      {c.body}
-                    </p>
+                    <p className="mt-4 text-[15px] leading-relaxed opacity-80">{c.body}</p>
                   </div>
                 </div>
               </Reveal>
@@ -102,13 +97,8 @@ export function FeaturedCaseStudy() {
             href="/schedule"
             className="group mt-20 inline-flex items-center gap-4 font-display text-lg font-medium"
           >
-            <span className="border-b border-background pb-1">
-              Discuss the study
-            </span>
-            <span
-              aria-hidden
-              className="transition-transform group-hover:translate-x-2"
-            >
+            <span className="border-b border-background pb-1">Discuss the study</span>
+            <span aria-hidden className="transition-transform group-hover:translate-x-2">
               →
             </span>
           </a>

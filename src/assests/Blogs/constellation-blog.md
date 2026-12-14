@@ -4,9 +4,7 @@ There's a specific kind of quiet that happens at 2 AM when everyone else is asle
 
 I wasn't doing anything productive. I was just using a stargazing app, dragging my phone across the dark, watching constellation lines snap into place over the actual stars. Orion. Scorpius. The Pleiades cluster, which I'd always thought was just a smudge.
 
-And then I had a thought that I couldn't shake: *how does the app know which star is which?*
-
-
+And then I had a thought that I couldn't shake: _how does the app know which star is which?_
 
 ## The Problem of Naming Things That Move
 
@@ -18,8 +16,6 @@ That's a non-trivial matching problem. You have a sky full of points. You have a
 
 I started reading about how this actually works. Plate-solving algorithms. Star pattern matching. The Hipparcos catalogue. I went down a rabbit hole that lasted three nights.
 
-
-
 ## What Constellations Actually Are
 
 Here's the thing that surprised me most: constellations are not astronomical objects. They're administrative boundaries.
@@ -29,8 +25,6 @@ The International Astronomical Union divided the sky into 88 regions in 1930. Ev
 Betelgeuse and Rigel are both "in Orion." But Betelgeuse is about 700 light-years away and Rigel is about 860. They have nothing to do with each other. They just happen to appear near each other from our particular vantage point on a particular planet.
 
 The shape is a projection. The meaning is assigned.
-
-
 
 ## Why This Felt Familiar
 
@@ -44,8 +38,6 @@ RideHub felt like this. Five transport services that looked like they should con
 
 NABHA felt like this too. A hospital, 173 villages, a phone network, a pharmacy system. None of these were designed to talk to each other. The telemedicine layer was the constellation I drew over them.
 
-
-
 ## The Useful Lie
 
 Constellations are, in a sense, a useful lie. They don't describe physical reality. But they give navigators a way to find north. They give storytellers a canvas. They give astronomers a shared vocabulary.
@@ -56,12 +48,6 @@ I think about this when I'm designing abstractions. The abstraction doesn't have
 
 The best APIs I've worked with feel like good constellations. They impose a shape on something that didn't have one. They make the arbitrary feel inevitable.
 
-
-
 I still use that stargazing app. But now when I point it at the sky, I'm thinking about two things at once: the actual stars, scattered across three dimensions of space, ancient light arriving from impossible distances, and the lines someone drew between them, the names someone assigned, the story someone decided to tell.
 
 Both are real. Both matter. The map is not the territory, but a good map is still worth making.
-
-
-
-

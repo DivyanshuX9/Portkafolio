@@ -1,15 +1,15 @@
 # AI-Enabled Clinical Gait Analysis: Deep Learning for Biomechanics from Monocular Video
 
 > **Research Capstone Project**  
-> *Vellore Institute of Technology, Chennai*  
-> *Co-authored with Debeshi Sen (23BDS1055) · Supervised by Dr. Pavithra L K*  
-> *Benchmark: 70.7% Balanced Accuracy across 4 Neurological Gait Conditions*
+> _Vellore Institute of Technology, Chennai_  
+> _Co-authored with Debeshi Sen (23BDS1055) · Supervised by Dr. Pavithra L K_  
+> _Benchmark: 70.7% Balanced Accuracy across 4 Neurological Gait Conditions_
 
 ---
 
 ## 1. The Clinical Problem: Beyond the Multi-Camera MoCap Lab
 
-Walking looks effortless, but it requires millisecond-level orchestration between the central nervous system, musculoskeletal kinematics, and spinal reflexes. When a neurological insult occurs—such as ischemic stroke, cerebral palsy, or progressive muscular dystrophy—the gait signature changes immediately. 
+Walking looks effortless, but it requires millisecond-level orchestration between the central nervous system, musculoskeletal kinematics, and spinal reflexes. When a neurological insult occurs—such as ischemic stroke, cerebral palsy, or progressive muscular dystrophy—the gait signature changes immediately.
 
 Clinicians rely on gait assessment to titrate medications, schedule surgeries, and monitor rehabilitation. However, gold-standard clinical gait analysis today requires:
 
@@ -18,7 +18,7 @@ Clinicians rely on gait assessment to titrate medications, schedule surgeries, a
 - Synchronized piezoelectric force plates, and
 - Dedicated biomechanics engineers.
 
-For millions of patients in small towns and community clinics, accessing a motion-capture lab is physically and financially impossible. 
+For millions of patients in small towns and community clinics, accessing a motion-capture lab is physically and financially impossible.
 
 Our goal was clear: **Can we achieve rigorous, clinically meaningful neurological gait classification using an ordinary monocular video from a smartphone or single webcam—without any wearable sensors or markers?**
 
@@ -145,11 +145,11 @@ To enforce clinical validity:
 
 ### Key Benchmark Results:
 
-| Model Variant | Balanced Accuracy | Macro F1 | Weighted F1 |
-| :--- | :---: | :---: | :---: |
-| **RAFT-TCN-Raw (Optical Flow Only)** | **70.65%** | **0.6886** | **0.7032** |
-| Pose147+RobustRAFT-TCN (Fusion) | 66.44% | 0.6545 | 0.6973 |
-| Pose-TCN-147 (Pose Only) | 53.21% | 0.5209 | 0.5468 |
+| Model Variant                        | Balanced Accuracy |  Macro F1  | Weighted F1 |
+| :----------------------------------- | :---------------: | :--------: | :---------: |
+| **RAFT-TCN-Raw (Optical Flow Only)** |    **70.65%**     | **0.6886** | **0.7032**  |
+| Pose147+RobustRAFT-TCN (Fusion)      |      66.44%       |   0.6545   |   0.6973    |
+| Pose-TCN-147 (Pose Only)             |      53.21%       |   0.5209   |   0.5468    |
 
 ### Why Optical Flow Beat Pose Estimation
 

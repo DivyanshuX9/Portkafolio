@@ -176,9 +176,7 @@ function PageLink({
   return (
     <Link to={to} className={cls} aria-current={active ? "page" : undefined} title={label}>
       <span className={iconWrap}>{icon}</span>
-      <span className={`${labelBase} ${labelSpacing}`}>
-        {label}
-      </span>
+      <span className={`${labelBase} ${labelSpacing}`}>{label}</span>
       {active && (
         <span className="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 rounded-full bg-background md:hidden" />
       )}
@@ -192,9 +190,7 @@ function SocialButton({ item }: { item: NavItem }) {
   const content = (
     <>
       <span className={iconWrap}>{item.icon}</span>
-      <span className={`${labelBase} ${labelSpacing}`}>
-        {item.label}
-      </span>
+      <span className={`${labelBase} ${labelSpacing}`}>{item.label}</span>
     </>
   );
 
@@ -231,11 +227,7 @@ export function Nav() {
             <PageLink to="/" label="Home" icon={Icon.home} />
             <PageLink to="/projects" label="Projects" icon={Icon.project} />
             <PageLink to="/blog" label="Blog" icon={Icon.blog} />
-            <PageLink
-              to="/experience"
-              label="Experience"
-              icon={Icon.experience}
-            />
+            <PageLink to="/experience" label="Experience" icon={Icon.experience} />
           </nav>
 
           <span className="mx-0.5 h-5 w-px bg-border/60" aria-hidden />
@@ -244,19 +236,13 @@ export function Nav() {
             {socialNav.map((item, index) => (
               <Fragment key={item.label}>
                 {index > 0 && (
-                  <span
-                    className="mx-0.5 hidden h-5 w-px bg-border/40 md:block"
-                    aria-hidden
-                  />
+                  <span className="mx-0.5 hidden h-5 w-px bg-border/40 md:block" aria-hidden />
                 )}
                 <SocialButton item={item} />
               </Fragment>
             ))}
 
-            <span
-              className="mx-0.5 h-5 w-px bg-border/60"
-              aria-hidden
-            />
+            <span className="mx-0.5 h-5 w-px bg-border/60" aria-hidden />
 
             <button
               data-theme-toggle

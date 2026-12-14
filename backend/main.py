@@ -83,6 +83,28 @@ app.add_middleware(
 )
 
 
+DEFAULT_BADGES = [
+    {
+        "id": "pull-shark",
+        "name": "Pull Shark",
+        "count": 2,
+        "description": "Merged pull requests",
+    },
+    {
+        "id": "quickdraw",
+        "name": "Quickdraw",
+        "count": 1,
+        "description": "Closed an issue or pull request within 5 minutes of opening",
+    },
+    {
+        "id": "yolo",
+        "name": "YOLO",
+        "count": 1,
+        "description": "Merged a pull request without code review",
+    },
+]
+
+
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -143,6 +165,7 @@ async def github_profile() -> dict[str, Any]:
                 }
                 for repo in repos
             ],
+            "badges": DEFAULT_BADGES,
         }
     except HTTPException:
         raise
@@ -160,6 +183,7 @@ async def github_profile() -> dict[str, Any]:
             "public_repos": 20,
             "updated_at": None,
             "repos": [],
+            "badges": DEFAULT_BADGES,
             "error": f"Upstream connection: {exc.__class__.__name__}",
         }
 

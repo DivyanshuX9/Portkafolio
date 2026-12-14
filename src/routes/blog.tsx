@@ -28,7 +28,9 @@ function BlogPage() {
 
   const posts = useMemo(() => {
     return blogPosts.filter((p) => {
-      const matchesQuery = !query.trim() || `${p.title} ${p.tag} ${p.excerpt}`.toLowerCase().includes(query.trim().toLowerCase());
+      const matchesQuery =
+        !query.trim() ||
+        `${p.title} ${p.tag} ${p.excerpt}`.toLowerCase().includes(query.trim().toLowerCase());
       const matchesTag = selectedTag === "All" || p.tag.toLowerCase() === selectedTag.toLowerCase();
       return matchesQuery && matchesTag;
     });
@@ -40,14 +42,15 @@ function BlogPage() {
         <PageHeaderHero
           sectionIndex="01"
           eyebrow="Blog & Notes"
-          breadcrumb={[
-            { label: "Home", href: "/" },
-            { label: "Blog" },
-          ]}
+          breadcrumb={[{ label: "Home", href: "/" }, { label: "Blog" }]}
           title="Engineering notes, architecture logs & observations."
           description="A public notebook of experiments, software engineering observations, and explanations behind built products."
           stats={[
-            { label: "Published Notes", value: `${blogPosts.length} Articles`, badgeType: "articles" },
+            {
+              label: "Published Notes",
+              value: `${blogPosts.length} Articles`,
+              badgeType: "articles",
+            },
             { label: "Topics Covered", value: "Systems & AI", badgeType: "stack" },
             { label: "Read Time", value: "~25 Min Total", badgeType: "time" },
             { label: "Format", value: "Public Build Logs", badgeType: "projects" },

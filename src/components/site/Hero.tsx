@@ -47,9 +47,8 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-12 max-w-md text-base leading-relaxed text-ink md:mt-16 md:text-lg lg:ml-[22%]"
         >
-          Software engineer focused on AI systems, scalable web applications,
-          and the unreasonable amount of detail that makes an interface feel
-          inevitable.
+          Software engineer focused on AI systems, scalable web applications, and the unreasonable
+          amount of detail that makes an interface feel inevitable.
         </motion.p>
 
         <motion.div
@@ -63,10 +62,7 @@ export function Hero() {
             className="group inline-flex items-center gap-3 border-b border-ink-deep pb-1 font-display text-base font-medium tracking-tight text-ink-deep"
           >
             View work
-            <span
-              aria-hidden
-              className="transition-transform group-hover:translate-x-1"
-            >
+            <span aria-hidden className="transition-transform group-hover:translate-x-1">
               →
             </span>
           </a>

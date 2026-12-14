@@ -66,17 +66,17 @@ const experienceSections: ExperienceSection[] = [
     items: [
       {
         title: "Smart Self-Healing Drone Propellers",
-        meta: "Patent Filed · Application 23BDS1155 · Co-inventor: Saumyarup Guha",
-        badge: "Patent Filed",
+        meta: "Indian Patent No. 202641008474 · Co-inventor: Saumyarup Guha",
+        badge: "Published",
         blurb:
           "Autonomous self-healing drone propeller system integrating microencapsulated healing polymers, shape-memory alloys (SMA) for thermal deformation recovery, and embedded piezoelectric crack-detection sensors connected to an onboard microcontroller that activates in-flight healing without landing.",
       },
       {
-        title: "AI Enabled Monocular Gait Analysis",
+        title: "AI Enabled Monocular Gait Analysis & Pose Ensemble",
         meta: "Capstone Research · VIT Chennai · Co-author: Debeshi Sen",
-        badge: "70.7% Balanced Acc",
+        badge: "98.8% PCK@0.20 · 70.7% Acc",
         blurb:
-          "Monocular clinical gait analysis pipeline for neurological disorders (Cerebral Palsy, Stroke, Myopathic, Normal). Integrates YOLOv8 + ByteTrack tracking, 147-D pelvic-scaled kinematic pose features, and 28-D RAFT dense optical flow into dilated Temporal Convolutional Networks (TCN) under strict video-grouped cross-validation. Supervised by Dr. Pavithra L K.",
+          "Monocular clinical gait analysis pipeline for neurological disorders (Cerebral Palsy, Stroke, Myopathic, Normal) combining YOLOv8 + ByteTrack, 147-D pelvic-scaled pose kinematics, and 28-D RAFT optical flow into dilated TCNs (70.7% balanced acc, SPARC). Extended with a Kaggle GPU Top-3 precision-fused pose ensemble (YOLOv8m + YOLOv8n + MoveNet Thunder) hitting 98.8% PCK@0.20 (98.38% blind-test cohort). Supervised by Dr. Pavithra L K.",
       },
     ],
   },
@@ -89,7 +89,7 @@ const experienceSections: ExperienceSection[] = [
         meta: "NABHA Health · Smart India Hackathon qualifier",
         badge: "SIH Qualifier",
         blurb:
-          "Led a six-person engineering team tackling SIH Problem Statement SIH25018. Architected voice-based medical triage, cellular-optimized health records, and offline-first sync. Selected as finalist and presented live under competition conditions at VIT-ISH 2025.",
+          "Led a six-person engineering team tackling SIH Problem Statement SIH25018. Architected rural clinical triage, resilient health records, and doctor/pharmacy workflows. Selected Top 50 out of 864 teams at VIT-ISH 2025.",
         link: {
           label: "LinkedIn Post",
           href: "https://www.linkedin.com/posts/mr-divyanshu_hackathon-vitish25-teamwork-ugcPost-7386713810969088000-SfbF/",
@@ -106,10 +106,21 @@ const experienceSections: ExperienceSection[] = [
         meta: "nodejs/node · Merged Contribution",
         badge: "Merged",
         blurb:
-          "Contributed to Node.js core runtime repository. Resolved edge-case behavior in runtime internals; reviewed, approved, and merged into the main codebase by the Node.js core maintainers.",
+          "Fixed a fatal Node.js REPL crash affecting asm.js modules caused by an unguarded call into JS from native code; added a can_call_into_js() guard and deferred SetImmediate warning emission preserving --redirect-warnings behavior (approved & merged by James M Snell).",
         link: {
           label: "View on GitHub",
           href: "https://github.com/nodejs/node/pull/63491#issuecomment-4543021213",
+        },
+      },
+      {
+        title: "Node.js Core — PR #63651",
+        meta: "nodejs/node · Diagnostics Channel",
+        badge: "PR #63651",
+        blurb:
+          "Eliminated recursive APM instrumentation overhead for diagnostics_channel subscribers by implementing lazy, opt-in AsyncLocalStorage initialization so non-subscribing paths incur zero overhead.",
+        link: {
+          label: "View on GitHub",
+          href: "https://github.com/nodejs/node/pull/63651",
         },
       },
     ],
@@ -119,11 +130,11 @@ const experienceSections: ExperienceSection[] = [
     subtitle: "Products & Systems Built",
     items: [
       {
-        title: "Full-Stack & Applied Machine Learning",
-        meta: "2024 — Present · Independent & Capstone Systems",
-        badge: "7 Systems",
+        title: "Full-Stack, AIOps & Applied Machine Learning",
+        meta: "2024 — Present · Production, Hackathon & Capstone Systems",
+        badge: "9 Systems",
         blurb:
-          "Shipped end-to-end production systems across transport aggregation (RideHub), adaptive traffic infrastructure (Weather-Based Traffic Signal Model), blockchain security (RBAC-DocEncryption), and clinical biomechanics. Built with Next.js 15, FastAPI, PyTorch, and PostgreSQL.",
+          "Shipped end-to-end systems across local-first AIOps (LogPulse / LogAgent), geospatial microservices (Onplot with PostGIS & FastAPI), edge clinical RAG (NabhaSIH on Cloudflare Vectorize & LangChain), transport aggregation (RideHub + Android APK), blockchain security (RBAC-DocEncryption), and clinical biomechanics.",
       },
     ],
   },
@@ -157,7 +168,10 @@ export function Experience() {
 
                 <ul className="mt-5 flex flex-col gap-4 sm:gap-5">
                   {section.items.map((item) => (
-                    <li key={item.title} className="border-t border-border pt-4 sm:pt-5 first:border-t-0 first:pt-2">
+                    <li
+                      key={item.title}
+                      className="border-t border-border pt-4 sm:pt-5 first:border-t-0 first:pt-2"
+                    >
                       <div className="flex flex-wrap items-baseline justify-between gap-1.5">
                         <p className="font-display text-base sm:text-lg font-medium tracking-tight text-foreground">
                           {item.title}

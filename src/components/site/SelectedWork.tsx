@@ -1,6 +1,7 @@
 import { Reveal } from "./Reveal";
 
 import gaitThumbnailImg from "@/assests/gait-thumbnail.png";
+import poseEnsembleImg from "@/assests/pose-ensemble.png";
 import ridehubImg from "@/assests/ridehub-img.jpg";
 
 type Project = {
@@ -13,6 +14,7 @@ type Project = {
   stack: string[];
   metric: { value: string; label: string };
   github: string;
+  liveUrl?: string;
   image: string;
   side: "left" | "right";
   note?: string;
@@ -38,13 +40,76 @@ const allProjectsList: Project[] = [
   },
   {
     num: "02",
-    year: "2024 — 2025",
-    tag: "Full-stack · Transport Aggregation",
+    year: "2026",
+    tag: "Computer Vision · Pose Ensemble",
+    category: "ai",
+    name: "Lower-Body Pose Estimation Ensemble",
+    summary:
+      "Audited and rebuilt a lower-body clinical pose tracking pipeline on Kaggle Cloud GPU. Replaced a lagged +13-frame setup with True Zero-Sync, introduced an automated validation ranking gate that discards outlier MediaPipe detections, and fused YOLOv8m, YOLOv8n, and MoveNet Thunder into a Top-3 precision-weighted ensemble reaching 98.8% PCK@0.20 (98.38% across 5 unseen blind-test subjects), cutting knee RMSE by 52% and ankle RMSE by 65%.",
+    stack: ["PyTorch", "YOLOv8-Pose", "MoveNet Thunder", "5-Fold & LOSO CV", "Kaggle GPU"],
+    metric: { value: "98.8%", label: "PCK@0.20 (98.38% Blind)" },
+    github: "https://www.kaggle.com/code/divyanshux9/gait-pose-ensemble-and-test",
+    image: poseEnsembleImg,
+    side: "right",
+    note: "Verified across 17 subjects and 5 blind-test subjects with bootstrap CIs",
+  },
+  {
+    num: "03",
+    year: "2026",
+    tag: "AIOps · Multi-Agent Log Intelligence",
+    category: "ds",
+    name: "LogPulse (LogAgent) — Predictive Incident Intelligence",
+    summary:
+      "Local-first predictive incident intelligence platform built for the Bosch Hackathon. Ingests OpenStack, Hadoop, Proxifier, and custom logs via Drain3 template mining, detects time-window anomalies with Isolation Forest and failure forecasting, correlates root-cause graphs in NetworkX, and runs 5 specialized AIOps agents with mutex-locked sequential local LLMs (qwen3:1.7b + gemma3:1b via Ollama for 4 GB VRAM) plus FastAPI, SQLite, and a Streamlit/Plotly dashboard.",
+    stack: ["Python", "Drain3", "Isolation Forest", "NetworkX", "Ollama", "FastAPI", "Streamlit"],
+    metric: { value: "5 Agents", label: "Local-First AIOps" },
+    github: "https://github.com/DivyanshuX9/LogAgent",
+    image:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    side: "left",
+    note: "Verified with 15/15 passing pytest unit & integration tests",
+  },
+  {
+    num: "04",
+    year: "2026",
+    tag: "Full-Stack · Geospatial Microservices",
+    category: "swe",
+    name: "Onplot — Real-Estate Location Intelligence",
+    summary:
+      "Microservices location intelligence platform for urban land and cadastral exploration in Lucknow corridors. Pairs a Next.js 16 + React 19 dual-theme spatial HUD (MapLibre, Leaflet, Google Maps, Turf.js) with 4 Python FastAPI services (API Gateway, Property, Inquiry, Geo) backed by PostgreSQL/PostGIS, UP Bhulekh cadastral records (Khasra/Khatauni & circle rates), and an algorithmic Best Match Score (0–100%) engine.",
+    stack: ["Next.js 16", "React 19", "FastAPI", "PostGIS", "MapLibre", "Docker"],
+    metric: { value: "4 Services", label: "FastAPI + PostGIS" },
+    github: "https://github.com/DivyanshuX9/Onplot",
+    image:
+      "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
+    side: "right",
+  },
+  {
+    num: "05",
+    year: "2025 — 2026",
+    tag: "Healthcare · LangChain & Cloudflare RAG",
+    category: "ai",
+    name: "NABHA Health (NabhaSIH)",
+    summary:
+      "Low-bandwidth-first rural telemedicine and clinical RAG platform serving Nabha, Punjab. Upgraded with a Cloudflare Worker clinical AI engine (@langchain/groq, Workers AI @cf/baai/bge-m3 embeddings, Cloudflare Vectorize nabha-clinical-kb with 81 WHO IMNCI/ICMR & NIH MedQuAD vectors), FastAPI + LangGraph eval service, EN/HI/PA + Hinglish triage, clinician SOAP briefs, stock-aware prescription OCR, and Socket.IO WebRTC video consultations.",
+    stack: ["LangChain", "Groq", "Cloudflare Vectorize", "React", "Express", "MongoDB"],
+    metric: { value: "81 Vectors", label: "WHO/NIH Clinical KB" },
+    github: "https://github.com/DivyanshuX9/NabhaSIH",
+    liveUrl: "https://nabha-sih-frontend.onrender.com",
+    image:
+      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
+    side: "left",
+    blogSlug: "/blog/nabha-what-happens-when-technology-stops-assuming",
+  },
+  {
+    num: "06",
+    year: "2024 — 2026",
+    tag: "Full-Stack · Transport Aggregation",
     category: "swe",
     name: "RideHub",
     summary:
-      "Unified ride aggregation platform combining five transport services — buses, cabs, metro, autos, and mixed routes — with real-road routing, booking history, and a FastAPI + PostgreSQL backend. Built to solve transport fragmentation in Indian cities.",
-    stack: ["Next.js 15", "FastAPI", "PostgreSQL", "React Native"],
+      "Unified ride aggregation platform comparing routes across Uber, Ola, Rapido, metro, and bus with OSRM real-road routing, TomTom/HERE failover, Apollo Client GraphQL caching, Google OAuth + guest mode, and a FastAPI + PostgreSQL/Supabase backend. Packaged as an installable Android APK via Capacitor with automated security testing and GitHub Actions CI.",
+    stack: ["Next.js 15", "FastAPI", "PostgreSQL", "GraphQL", "Capacitor"],
     metric: { value: "5×", label: "Transport services unified" },
     github: "https://github.com/DivyanshuX9/RideHub",
     image: ridehubImg,
@@ -52,78 +117,52 @@ const allProjectsList: Project[] = [
     blogSlug: "/blog/i-got-lost-in-chennai-then-i-built-ridehub",
   },
   {
-    num: "03",
+    num: "07",
     year: "2025 — 2026",
     tag: "Computer Vision · Weather-Adaptive AI",
     category: "ds",
     name: "Weather-Based Traffic Signal Model",
     summary:
-      "Adaptive traffic sign and signal control system combining real-time environmental/weather parameters with computer vision (EfficientNetB3) to dynamically adjust signal timings and maintain high recognition under adverse conditions (rain, fog, low visibility). Demonstrated an 86.2 percentage-point transfer advantage.",
-    stack: ["Python", "OpenCV", "EfficientNet", "Weather API", "FastAPI"],
+      "Adaptive traffic sign recognition system fine-tuning EfficientNetB3 with a 6-condition synthetic weather augmentation pipeline (fog, rain, motion blur, low light, brightness, Gaussian noise). Achieved 98.98% GTSRB validation accuracy, +31.66pp Gaussian noise robustness, and 94.8% Top-1 accuracy on the 62-class Belgian Traffic Sign Dataset (+86.2pp transfer lead).",
+    stack: ["Python", "OpenCV", "EfficientNetB3", "TensorFlow", "Keras"],
     metric: { value: "+86.2pp", label: "Transfer Learning Lead" },
     github: "https://github.com/DivyanshuX9/Weather_Based_Traffic_signal_model",
-    image: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80",
     side: "left",
     blogSlug: "/blog/weather-based-traffic-signal-model",
   },
   {
-    num: "04",
-    year: "2025",
+    num: "08",
+    year: "2025 — 2026",
     tag: "Security · Field Encryption",
     category: "security",
     name: "RBAC-DocEncryption",
     summary:
-      "Blockchain-audited document security system with AES-256-GCM field-level encryption, SHA-256 tamper detection, and role-based selective decryption. Built for high-integrity document workflows requiring verifiable audit trails.",
-    stack: ["Python", "AES-256-GCM", "SHA-256", "Blockchain"],
+      "Role-based document security system detecting sensitive document regions with Gemini API + OpenCV and encrypting them with field-level AES-256-GCM under a master-key-wrapped scheme and JWT RBAC. Logs every document access as a SHA-256 hash on an append-only Solidity smart contract via Hardhat for immutable auditability.",
+    stack: ["Next.js", "Solidity", "AES-256-GCM", "Gemini API", "Hardhat"],
     metric: { value: "256-bit", label: "Field-level encryption" },
     github: "https://github.com/DivyanshuX9/RBAC-DocEncryption",
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
     side: "right",
     blogSlug: "/blog/encrypted-docs-audit-logs",
   },
   {
-    num: "05",
-    year: "2025",
-    tag: "Healthcare · SIH 2025",
-    category: "ai",
-    name: "NABHA Health",
-    summary:
-      "Telemedicine platform for rural India built for Smart India Hackathon 2025. Voice-based AI intake via Twilio + Bolna, adaptive wristband health monitoring, doctor & pharmacy portals, and offline-first data sync.",
-    stack: ["React", "FastAPI", "Twilio", "Bolna AI", "Gemini API"],
-    metric: { value: "173", label: "Villages served (target)" },
-    github: "https://github.com/DivyanshuX9",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-    side: "left",
-    blogSlug: "/blog/nabha-what-happens-when-technology-stops-assuming",
-  },
-  {
-    num: "06",
+    num: "09",
     year: "2025",
     tag: "Data Science · ML Forecasting",
     category: "ds",
     name: "Walmart Sales Prediction",
     summary:
-      "Stacking regressor pipeline combining XGBoost and Random Forest with custom feature engineering and EDA. Achieved R² of 0.965 and strong MAE reduction over a linear baseline across seasonal segments.",
+      "Stacking regressor pipeline combining XGBoost and Random Forest with lag features, rolling statistics, Holiday Flags, and CPI across 45 stores. Achieved Test R² of 0.965 and reduced forecasting MAE by 87% ($434K to $57K) over a linear baseline.",
     stack: ["Python", "XGBoost", "Random Forest", "Scikit-learn", "Pandas"],
-    metric: { value: "0.965", label: "R² score" },
+    metric: { value: "0.965", label: "R² score (87% MAE drop)" },
     github: "https://github.com/DivyanshuX9/Walmart-Sales-Prediction",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    side: "right",
-    blogSlug: "/blog/walmart-sales-model-stacking-vs-linear",
-  },
-  {
-    num: "07",
-    year: "2025",
-    tag: "Applied AI · Voice + RAG",
-    category: "ai",
-    name: "NABHA Voice Intake",
-    summary:
-      "Voice-to-structured pipeline with retrieval-augmented summaries using Gemini API. Schema validation, confidence thresholds, and safe fallbacks ensure predictable UX for medical intake.",
-    stack: ["Python", "Gemini API", "Twilio", "RAG", "FastAPI"],
-    metric: { value: "RAG", label: "Retrieval-augmented" },
-    github: "https://github.com/DivyanshuX9",
-    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
     side: "left",
+    blogSlug: "/blog/walmart-sales-model-stacking-vs-linear",
   },
 ];
 
@@ -141,11 +180,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.num}
       </div>
 
-      <div
-        className={`relative flex flex-col ${
-          isLeft ? "items-start" : "items-end"
-        }`}
-      >
+      <div className={`relative flex flex-col ${isLeft ? "items-start" : "items-end"}`}>
         <Reveal delay={0.05} className="relative z-20 w-full max-w-4xl">
           <div className="group overflow-hidden rounded-2xl border border-border bg-background/90 p-5 sm:p-6 md:p-8 backdrop-blur-md shadow-sm transition-all duration-500 hover:border-foreground/30 hover:shadow-xl">
             <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-8 lg:items-center">
@@ -188,9 +223,7 @@ function ProjectCard({ project }: { project: Project }) {
                   </p>
 
                   {project.note && (
-                    <p className="mt-2 text-[11px] italic text-muted-foreground">
-                      {project.note}
-                    </p>
+                    <p className="mt-2 text-[11px] italic text-muted-foreground">{project.note}</p>
                   )}
                 </div>
 
@@ -218,23 +251,36 @@ function ProjectCard({ project }: { project: Project }) {
                   </div>
 
                   <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-border/40 pt-3">
-                    <a
-                      href={project.github}
-                      target={project.github.startsWith("http") ? "_blank" : undefined}
-                      rel={project.github.startsWith("http") ? "noreferrer" : undefined}
-                      className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:text-blue-500 active:scale-95"
-                    >
-                      <span>View Code / Project</span>
-                      <svg
-                        className="size-3 transition-transform group-hover:translate-x-1"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
+                    <div className="flex flex-wrap items-center gap-4">
+                      <a
+                        href={project.github}
+                        target={project.github.startsWith("http") ? "_blank" : undefined}
+                        rel={project.github.startsWith("http") ? "noreferrer" : undefined}
+                        className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:text-blue-500 active:scale-95"
                       >
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </a>
+                        <span>View Code / Project</span>
+                        <svg
+                          className="size-3 transition-transform group-hover:translate-x-1"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </a>
+
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400 transition-colors hover:opacity-80"
+                        >
+                          <span>Live App ↗</span>
+                        </a>
+                      )}
+                    </div>
 
                     {project.blogSlug && (
                       <a

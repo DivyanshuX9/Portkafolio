@@ -27,17 +27,14 @@ function ProjectsPage() {
         <PageHeaderHero
           sectionIndex="01"
           eyebrow="Projects"
-          breadcrumb={[
-            { label: "Home", href: "/" },
-            { label: "Projects" },
-          ]}
+          breadcrumb={[{ label: "Home", href: "/" }, { label: "Projects" }]}
           title="SWE, Applied AI, and Security systems."
-          description="Seven production, research, and hackathon systems built from real constraints — from monocular clinical gait deep learning and transport aggregation to field-level encryption, voice AI, and weather-adaptive traffic models."
+          description="Nine production, research, and hackathon systems built from real constraints — from monocular clinical gait deep learning, lower-body pose ensembles, and local-first AIOps to geospatial microservices, clinical RAG, and field-level encryption."
           stats={[
-            { label: "Total Projects", value: "7 Shipped", badgeType: "projects" },
+            { label: "Total Projects", value: "9 Shipped", badgeType: "projects" },
             { label: "SIH 2025", value: "Qualifier", badgeType: "sih" },
-            { label: "Core Stack", value: "Next.js · PyTorch", badgeType: "stack" },
-            { label: "Domains", value: "SWE · AI · Security", badgeType: "node" },
+            { label: "Core Stack", value: "Next.js · PyTorch · LangChain", badgeType: "stack" },
+            { label: "Domains", value: "SWE · AI · AIOps · Security", badgeType: "node" },
           ]}
         >
           {/* Category Filter Pills */}

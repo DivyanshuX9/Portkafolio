@@ -36,8 +36,7 @@ export function Contact() {
 
         <Reveal delay={0.05}>
           <p className="font-display max-w-[18ch] text-4xl font-medium leading-none tracking-tight text-ink-deep md:text-7xl">
-            Let's build something{" "}
-            <span className="italic font-light opacity-70">meaningful.</span>
+            Let's build something <span className="italic font-light opacity-70">meaningful.</span>
           </p>
         </Reveal>
 
@@ -77,7 +76,8 @@ export function Contact() {
                     Book a 1-on-1 Technical Session
                   </p>
                   <p className="mt-1.5 max-w-xl text-xs leading-relaxed opacity-80">
-                    Interactive calendar picker, timezone conversion, meeting passes, and direct project discovery.
+                    Interactive calendar picker, timezone conversion, meeting passes, and direct
+                    project discovery.
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-background px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink-deep transition-transform group-hover:translate-x-1">
@@ -99,9 +99,7 @@ export function Contact() {
                 <p className="mt-2 font-display text-xl font-medium tracking-tight text-ink-deep">
                   {resume.label}
                 </p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {resume.note}
-                </p>
+                <p className="mt-2 text-sm text-muted-foreground">{resume.note}</p>
                 <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-ink-deep transition-transform group-hover:translate-x-1">
                   Download now →
                 </p>
@@ -116,10 +114,7 @@ export function Contact() {
               {socials.map((s) => (
                 <li key={s.label}>
                   {s.href.startsWith("/") ? (
-                    <a
-                      href={s.href}
-                      className="transition-opacity hover:opacity-50"
-                    >
+                    <a href={s.href} className="transition-opacity hover:opacity-50">
                       {s.label}
                     </a>
                   ) : (
@@ -143,7 +138,7 @@ export function Contact() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-3 text-[10px] uppercase tracking-[0.25em] opacity-40 md:flex-row md:items-end">
           <span>© 2026 Divyanshu Sharma · Built with intent</span>
-          <span className="tabular-nums">Index 01 · V.01 · May 2026</span>
+          <span className="tabular-nums">Index 01 · V.01 · Dec 2026</span>
         </div>
       </div>
     </section>

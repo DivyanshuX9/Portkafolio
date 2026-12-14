@@ -11,8 +11,8 @@ import { nitro } from "nitro/vite";
 // @cloudflare/vite-plugin builds from this - wrangler.jsonc main alone is insufficient.
 const isVercel = Boolean(
   process.env.VERCEL ||
-    process.env.NITRO_PRESET === "vercel" ||
-    process.env.NODE_ENV === "production",
+  process.env.NITRO_PRESET === "vercel" ||
+  process.env.NODE_ENV === "production",
 );
 
 export default defineConfig({

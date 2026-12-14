@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-10-17T09:39:42.754Z",
-  "timestamp": 1792229982755,
+  "updatedAt": "2026-11-23T18:35:29.137Z",
+  "timestamp": 1795458929138,
   "username": "DivyanshuX9",
   "profile": {
     "login": "DivyanshuX9",
@@ -5527,5 +5527,28 @@
         "level": 0
       }
     ]
-  }
+  },
+  "badges": [
+    {
+      "id": "pull-shark",
+      "name": "Pull Shark",
+      "count": 2,
+      "description": "Merged pull requests",
+      "icon": "/assests/badges/pull-shark.png"
+    },
+    {
+      "id": "quickdraw",
+      "name": "Quickdraw",
+      "count": 1,
+      "description": "Closed an issue or pull request within 5 minutes of opening",
+      "icon": "/assests/badges/quickdraw--light-medium-.png"
+    },
+    {
+      "id": "yolo",
+      "name": "YOLO",
+      "count": 1,
+      "description": "Merged a pull request without code review",
+      "icon": "/assests/badges/yolo.png"
+    }
+  ]
 }

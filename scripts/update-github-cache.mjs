@@ -6,23 +6,76 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, "..");
 
-// Load GITHUB_TOKEN and GITHUB_USERNAME from backend/.env or process.env
-let githubToken = process.env.GITHUB_TOKEN || "";
-let githubUsername = process.env.GITHUB_USERNAME || "DivyanshuX9";
-
-const envPath = path.join(rootDir, "backend", ".env");
-if (fs.existsSync(envPath)) {
-  const envContent = fs.readFileSync(envPath, "utf-8");
-  for (const line of envContent.split("\n")) {
-    const trimmed = line.trim();
-    if (trimmed.startsWith("GITHUB_TOKEN=") && !githubToken) {
-      githubToken = trimmed.replace("GITHUB_TOKEN=", "").trim().replace(/['"]/g, "");
-    }
-    if (trimmed.startsWith("GITHUB_USERNAME=")) {
-      githubUsername = trimmed.replace("GITHUB_USERNAME=", "").trim().replace(/['"]/g, "");
+function parseEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) return {};
+  const content = fs.readFileSync(filePath, "utf-8");
+  const env = {};
+  for (const rawLine of content.split(/\r?\n/)) {
+    let line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("export ")) line = line.slice(7).trim();
+    const eqIdx = line.indexOf("=");
+    if (eqIdx !== -1) {
+      const key = line.slice(0, eqIdx).trim();
+      let val = line.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      env[key] = val;
     }
   }
+  return env;
 }
+
+const backendEnv = parseEnvFile(path.join(rootDir, "backend", ".env"));
+const rootEnv = parseEnvFile(path.join(rootDir, ".env"));
+
+// Load GITHUB_TOKEN and GITHUB_USERNAME from process.env, backend/.env, or root .env
+let githubToken = (
+  process.env.GITHUB_TOKEN ||
+  process.env.GH_TOKEN ||
+  backendEnv.GITHUB_TOKEN ||
+  backendEnv.GH_TOKEN ||
+  rootEnv.GITHUB_TOKEN ||
+  rootEnv.VITE_GITHUB_TOKEN ||
+  ""
+).trim();
+
+let githubUsername = (
+  process.env.GITHUB_USERNAME ||
+  process.env.VITE_GITHUB_USERNAME ||
+  backendEnv.GITHUB_USERNAME ||
+  rootEnv.VITE_GITHUB_USERNAME ||
+  rootEnv.GITHUB_USERNAME ||
+  "DivyanshuX9"
+).trim();
+
+const defaultBadges = [
+  {
+    id: "pull-shark",
+    name: "Pull Shark",
+    count: 2,
+    description: "Merged pull requests",
+    icon: "/assests/badges/pull-shark.png",
+  },
+  {
+    id: "quickdraw",
+    name: "Quickdraw",
+    count: 1,
+    description: "Closed an issue or pull request within 5 minutes of opening",
+    icon: "/assests/badges/quickdraw--light-medium-.png",
+  },
+  {
+    id: "yolo",
+    name: "YOLO",
+    count: 1,
+    description: "Merged a pull request without code review",
+    icon: "/assests/badges/yolo.png",
+  },
+];
 
 async function fetchGitHubData() {
   console.log(`[GitHub Cache] Fetching data for user "${githubUsername}"...`);
@@ -37,86 +90,190 @@ async function fetchGitHubData() {
     console.warn("[GitHub Cache] No token found, using unauthenticated requests.");
   }
 
+  // Load existing cache snapshot if available
+  const existingCachePath = path.join(rootDir, "src", "content", "github-cache.json");
+  let existingCache = null;
+  if (fs.existsSync(existingCachePath)) {
+    try {
+      existingCache = JSON.parse(fs.readFileSync(existingCachePath, "utf-8"));
+    } catch {
+      // ignore
+    }
+  }
+
+  // 1. Profile
+  let profile = existingCache?.profile || null;
   try {
-    // 1. Profile
     const profileRes = await fetch(`https://api.github.com/users/${githubUsername}`, { headers });
-    let profile = null;
     if (profileRes.ok) {
       profile = await profileRes.json();
+      console.log(`[GitHub Cache] Profile successfully fetched.`);
     } else {
       console.warn(`[GitHub Cache] Profile fetch status: ${profileRes.status}`);
     }
+  } catch (err) {
+    console.warn(`[GitHub Cache] Profile network fetch error: ${err.message}`);
+  }
 
-    // 2. Repositories
+  // 2. Repositories
+  let repos = null;
+  try {
     const reposRes = await fetch(
       `https://api.github.com/users/${githubUsername}/repos?per_page=100&type=owner&sort=updated`,
-      { headers }
+      { headers },
     );
-    let repos = [];
     if (reposRes.ok) {
       repos = await reposRes.json();
+      console.log(`[GitHub Cache] Repositories successfully fetched (${repos.length} repos).`);
     } else {
       console.warn(`[GitHub Cache] Repos fetch status: ${reposRes.status}`);
     }
+  } catch (err) {
+    console.warn(`[GitHub Cache] Repositories network fetch error: ${err.message}`);
+  }
 
-    // 3. Contributions graph
+  // 3. Contributions graph
+  let contributions = existingCache?.contributions || null;
+  try {
     const contribRes = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${githubUsername}`
+      `https://github-contributions-api.jogruber.de/v4/${githubUsername}`,
     );
-    let contributions = null;
     if (contribRes.ok) {
       contributions = await contribRes.json();
+      console.log(`[GitHub Cache] Contributions successfully fetched.`);
     } else {
       console.warn(`[GitHub Cache] Contributions fetch status: ${contribRes.status}`);
     }
+  } catch (err) {
+    console.warn(`[GitHub Cache] Contributions network fetch error: ${err.message}`);
+  }
 
-    const stars = Array.isArray(repos)
-      ? repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0)
-      : 0;
+  // 4. Badges / Achievements data
+  let badges =
+    Array.isArray(existingCache?.badges) && existingCache.badges.length > 0
+      ? [...existingCache.badges]
+      : [...defaultBadges];
 
-    const payload = {
-      updatedAt: new Date().toISOString(),
-      timestamp: Date.now(),
-      username: githubUsername,
-      profile: profile || {
-        login: githubUsername,
-        name: "Divyanshu Sharma",
-        avatar_url: "https://avatars.githubusercontent.com/u/120287532?v=4",
-        html_url: `https://github.com/${githubUsername}`,
-        bio: "AI & Full-Stack Systems Engineer",
-        location: "India",
-        public_repos: Array.isArray(repos) ? repos.length : 20,
-        followers: 12,
-        following: 6,
-        created_at: "2023-01-01T00:00:00Z",
-      },
-      stars,
-      reposCount: Array.isArray(repos) ? repos.length : 20,
-      contributions: contributions || {
-        total: { "2024": 450, "2025": 620, "2026": 260 },
-        contributions: [],
-      },
-    };
-
-    const targetDirs = [
-      path.join(rootDir, "src", "content"),
-      path.join(rootDir, "public"),
-    ];
-
-    for (const dir of targetDirs) {
-      if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
+  try {
+    let pullSharkMultiplier = 2; // Default for DivyanshuX9
+    if (githubToken) {
+      try {
+        const prSearchRes = await fetch(
+          `https://api.github.com/search/issues?q=type:pr+is:merged+author:${githubUsername}`,
+          { headers },
+        );
+        if (prSearchRes.ok) {
+          const prData = await prSearchRes.json();
+          const totalMerged = prData.total_count ?? 0;
+          if (totalMerged >= 128) pullSharkMultiplier = 4;
+          else if (totalMerged >= 64) pullSharkMultiplier = 3;
+          else if (totalMerged >= 16) pullSharkMultiplier = 2;
+          else if (totalMerged >= 2) pullSharkMultiplier = 1;
+        }
+      } catch {
+        // ignore
       }
-      const filePath = path.join(dir, "github-cache.json");
-      fs.writeFileSync(filePath, JSON.stringify(payload, null, 2), "utf-8");
-      console.log(`[GitHub Cache] Successfully written: ${filePath}`);
     }
 
-    console.log(`[GitHub Cache] Snapshot saved! Stars: ${stars}, Repos: ${payload.reposCount}`);
+    const pullSharkBadge = badges.find(
+      (b) => b.id === "pull-shark" || b.name?.toLowerCase() === "pull shark",
+    );
+    if (pullSharkBadge) {
+      pullSharkBadge.count = pullSharkMultiplier;
+    } else {
+      badges.unshift({
+        id: "pull-shark",
+        name: "Pull Shark",
+        count: pullSharkMultiplier,
+        description: "Merged pull requests",
+        icon: "/assests/badges/pull-shark.png",
+      });
+    }
+
+    // Try scraping public achievements page for any additional badges
+    try {
+      const achievementsRes = await fetch(`https://github.com/${githubUsername}?tab=achievements`, {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+          ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {}),
+        },
+      });
+      if (achievementsRes.ok) {
+        const html = await achievementsRes.text();
+        const badgeRegex = /alt="Achievement:\s*([^"]+)"/gi;
+        let match;
+        while ((match = badgeRegex.exec(html)) !== null) {
+          const rawName = match[1].trim();
+          const multMatch = rawName.match(/^(.*?)\s+x(\d+)$/i);
+          const name = multMatch ? multMatch[1].trim() : rawName;
+          const count = multMatch ? parseInt(multMatch[2], 10) : 1;
+          const existing = badges.find((b) => b.name?.toLowerCase() === name.toLowerCase());
+          if (existing) {
+            existing.count = count;
+          } else {
+            badges.push({
+              id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+              name,
+              count,
+              description: `GitHub ${name} achievement`,
+            });
+          }
+        }
+      }
+    } catch {
+      // ignore
+    }
   } catch (err) {
-    console.error("[GitHub Cache] Error updating cache:", err);
+    console.warn(`[GitHub Cache] Badges fetch error: ${err.message}`);
   }
+
+  const stars = Array.isArray(repos)
+    ? repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0)
+    : (existingCache?.stars ?? 15);
+
+  const reposCount = Array.isArray(repos) ? repos.length : (existingCache?.reposCount ?? 33);
+
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    timestamp: Date.now(),
+    username: githubUsername,
+    profile: profile ||
+      existingCache?.profile || {
+        login: githubUsername,
+        name: "Divyanshu Sharma",
+        avatar_url: "https://avatars.githubusercontent.com/u/155464075?v=4",
+        html_url: `https://github.com/${githubUsername}`,
+        bio: "AI & Full-Stack Systems Engineer",
+        location: "Chennai",
+        public_repos: reposCount,
+        followers: 23,
+        following: 29,
+        created_at: "2024-01-02T15:25:16Z",
+      },
+    stars,
+    reposCount,
+    contributions: contributions ||
+      existingCache?.contributions || {
+        total: { 2024: 5, 2025: 137, 2026: 656 },
+        contributions: [],
+      },
+    badges,
+  };
+
+  const targetDirs = [path.join(rootDir, "src", "content"), path.join(rootDir, "public")];
+
+  for (const dir of targetDirs) {
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const filePath = path.join(dir, "github-cache.json");
+    fs.writeFileSync(filePath, JSON.stringify(payload, null, 2), "utf-8");
+    console.log(`[GitHub Cache] Successfully written: ${filePath}`);
+  }
+
+  console.log(
+    `[GitHub Cache] Snapshot saved! Stars: ${stars}, Repos: ${payload.reposCount}, Badges: ${badges.length}`,
+  );
 }
 
 fetchGitHubData();
-

@@ -18,17 +18,14 @@ function ExperiencePage() {
         <PageHeaderHero
           sectionIndex="01"
           eyebrow="Experience & Credentials"
-          breadcrumb={[
-            { label: "Home", href: "/" },
-            { label: "Experience" },
-          ]}
+          breadcrumb={[{ label: "Home", href: "/" }, { label: "Experience" }]}
           title="Certifications, Patents, Open Source & Honors."
-          description="A verifiable track record spanning IBM Advanced Generative AI credentials, patented drone innovations, Amazon ML Challenge ranking, Node.js core contributions, and clinical biomechanics research."
+          description="A verifiable track record spanning IBM Advanced Generative AI credentials, a published drone patent (No. 202641008474), Amazon ML Challenge & WorldQuant IQC rankings, Node.js core PRs, and clinical biomechanics & AIOps systems."
           stats={[
             { label: "IBM Credential", value: "CEGENAI1IN", badgeType: "stack" },
             { label: "Amazon ML", value: "AIR 698", badgeType: "projects" },
             { label: "WorldQuant IQC", value: "AIR 6 · World 26", badgeType: "iqc" },
-            { label: "Patents", value: "1 Filed", badgeType: "patent" },
+            { label: "Indian Patent", value: "Published (2026)", badgeType: "patent" },
           ]}
         />
         <Experience />

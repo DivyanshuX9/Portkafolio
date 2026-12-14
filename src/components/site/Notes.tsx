@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { Reveal } from "./Reveal";
 
 export function Notes({ posts = blogPosts }: { posts?: BlogPost[] }) {
-  
   return (
     <section id="notes" className="py-20 md:py-28">
       <div className="container-edge">

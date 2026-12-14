@@ -17,11 +17,7 @@ const defaultSections: TimelineSection[] = [
   { id: "contact", label: "Contact" },
 ];
 
-export function VerticalTimeline({
-  sections = defaultSections,
-}: {
-  sections?: TimelineSection[];
-}) {
+export function VerticalTimeline({ sections = defaultSections }: { sections?: TimelineSection[] }) {
   const [active, setActive] = useState(sections[0]?.id ?? "top");
   const [progress, setProgress] = useState(0);
 

@@ -6,21 +6,17 @@ I picked German.
 
 I'm not entirely sure why. Maybe it was the reputation people said it was hard, and I was in the phase of my life where I thought choosing hard things was a personality. Maybe it was the fact that a lot of foundational computer science literature was originally written in German. Maybe I just liked the sound of it.
 
-Whatever the reason, I found myself in a classroom at 8 AM on a Monday, staring at a whiteboard that said *"Der, Die, Das"* and feeling immediately humbled.
-
-
+Whatever the reason, I found myself in a classroom at 8 AM on a Monday, staring at a whiteboard that said _"Der, Die, Das"_ and feeling immediately humbled.
 
 ## The Article Problem
 
 If you haven't tried to learn German, here is the first thing that will break you: every noun has a gender. Not two genders: three. Masculine, feminine, neuter. And unlike some languages where the gender follows a pattern you can learn, German gender is largely arbitrary.
 
-A girl (*das Mädchen*) is neuter. A key (*der Schlüssel*) is masculine. A door (*die Tür*) is feminine. There is no rule. You just have to memorize each noun with its article.
+A girl (_das Mädchen_) is neuter. A key (_der Schlüssel_) is masculine. A door (_die Tür_) is feminine. There is no rule. You just have to memorize each noun with its article.
 
-Our professor, a patient woman who had clearly watched many engineering students suffer through this exact realization, said something I wrote down: *"Don't learn the word. Learn the word with its article. They are one unit."*
+Our professor, a patient woman who had clearly watched many engineering students suffer through this exact realization, said something I wrote down: _"Don't learn the word. Learn the word with its article. They are one unit."_
 
 That's good advice. It's also the kind of advice that sounds simple and is actually a complete restructuring of how you store information.
-
-
 
 ## What German Taught Me About Structure
 
@@ -32,21 +28,17 @@ At first this felt insane. Then it started to feel elegant. The language forces 
 
 I started noticing this in code. Some APIs are German; they make you specify everything before you get a result. Some are English; they give you something immediately and let you refine it. Neither is wrong. They're different contracts.
 
-
-
 ## The Embarrassing Part
 
 My spoken German is bad. I can read it reasonably well now, slowly, with a dictionary nearby, but speaking requires a kind of real-time grammatical processing that I haven't built yet.
 
 There was a moment in class where we had to introduce ourselves in German. I had prepared. I knew my lines. And then the professor asked a follow-up question I hadn't anticipated, and I stood there for a full five seconds producing nothing.
 
-*"Ich... weiß nicht."* I don't know.
+_"Ich... weiß nicht."_ I don't know.
 
 The class laughed. Not meanly. It was the universal laugh of people who had all been in the same position.
 
 What I noticed afterward was that the embarrassment faded faster than I expected. There's something about being genuinely bad at something visibly, publicly bad that recalibrates your relationship with failure. I spend a lot of time in environments where I'm supposed to know things. German was a place where I demonstrably didn't, and that was fine.
-
-
 
 ## Warum Deutsch? (Why German, Really?)
 
@@ -56,8 +48,6 @@ I was reading about the history of formal logic Frege, Gödel, the Vienna Circle
 
 I'm not fluent. I'm not close to fluent. But I can now read a German abstract and get the shape of it. I can follow a technical argument if it's written carefully. That feels like something.
 
-
-
 ## Was Ich Gelernt Habe (What I Learned)
 
 Not just German. A few other things:
@@ -66,10 +56,6 @@ Hard things don't get easier because you understand them intellectually. They ge
 
 Every language is a different way of cutting up reality. Learning one makes you see the cuts in your own.
 
-And *der, die, das* I still get it wrong sometimes. But I'm getting it wrong less often than I used to. That's the whole game.
+And _der, die, das_ I still get it wrong sometimes. But I'm getting it wrong less often than I used to. That's the whole game.
 
-*Bis zum nächsten Mal.* Until next time.
-
-
-
-
+_Bis zum nächsten Mal._ Until next time.

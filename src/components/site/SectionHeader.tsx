@@ -21,9 +21,7 @@ export function SectionHeader({
       </div>
       <div className="md:col-span-8">
         <h2 className="display-lg max-w-[20ch] text-foreground">{title}</h2>
-        {description && (
-          <p className="body-lg mt-6 max-w-[58ch]">{description}</p>
-        )}
+        {description && <p className="body-lg mt-6 max-w-[58ch]">{description}</p>}
       </div>
     </Reveal>
   );

@@ -3,6 +3,7 @@ import { Reveal } from "./Reveal";
 
 import iqcPhoto1 from "../../assests/IQC'26 photo1.jpg";
 import iqcPhoto2 from "../../assests/IQC'26 photo2.jpg";
+import poseEnsembleImg from "../../assests/pose-ensemble.png";
 import ridehubHome from "../../assests/ridehub-home.jpg";
 
 type Entry = {
@@ -17,6 +18,59 @@ type Entry = {
 };
 
 const entries: Entry[] = [
+  {
+    date: "Dec 2026",
+    title: "LogPulse (LogAgent) — Predictive Incident Intelligence",
+    location: "Bosch Hackathon · AIOps & Local LLMs",
+    tag: "AI",
+    badge: "5 Agents · AIOps",
+    body: "Built a local-first predictive incident intelligence platform ingesting OpenStack, Hadoop, and Proxifier logs with Drain3 template mining, Isolation Forest anomaly detection, NetworkX root-cause graphs, and mutex-locked sequential local LLMs (qwen3:1.7b + gemma3:1b via Ollama) backed by FastAPI, SQLite, and a Streamlit/Plotly dashboard (15/15 passing pytest tests).",
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/LogAgent" },
+      { label: "View in Projects", href: "/projects#work" },
+    ],
+  },
+  {
+    date: "Dec 2026",
+    title: "NabhaSIH — LangChain & Cloudflare Vectorize Clinical RAG",
+    location: "Healthcare · Production Upgrade",
+    tag: "AI",
+    badge: "Live · 81 Vectors",
+    body: "Upgraded NABHA Health into a zero-local-footprint clinical RAG platform deployed across Render and Cloudflare Workers: @langchain/groq LLMs, Workers AI @cf/baai/bge-m3 embeddings, Cloudflare Vectorize (nabha-clinical-kb: 21 WHO IMNCI/ICMR protocols + 60 NIH MedQuAD Q&As), EN/HI/PA + Hinglish triage, clinician SOAP briefs, stock-aware prescription OCR, and Socket.IO WebRTC video consults.",
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/NabhaSIH" },
+      { label: "Live App ↗", href: "https://nabha-sih-frontend.onrender.com" },
+      { label: "Read Story", href: "/blog/nabha-what-happens-when-technology-stops-assuming" },
+    ],
+  },
+  {
+    date: "Oct 2026 — Nov 2026",
+    title: "Lower-Body Pose Estimation Ensemble",
+    location: "Computer Vision · Kaggle GPU Benchmark",
+    tag: "CV",
+    badge: "98.8% PCK@0.20",
+    body: "Audited and rebuilt the lower-body clinical pose tracking pipeline with True Zero-Sync (Offset = 0), an automated validation ranking gate discarding outlier MediaPipe detections, and Top-3 dynamic precision fusion (YOLOv8m + YOLOv8n + MoveNet Thunder). Reached 98.8% PCK@0.20 (98.38% blind-test cohort across 5 unseen subjects), cutting knee RMSE by 52% and ankle RMSE by 65%.",
+    links: [
+      {
+        label: "Kaggle Notebook ↗",
+        href: "https://www.kaggle.com/code/divyanshux9/gait-pose-ensemble-and-test",
+      },
+      { label: "View in Projects", href: "/projects#work" },
+    ],
+    images: [{ src: poseEnsembleImg, alt: "True Zero-Sync Top-3 Pose Ensemble Overlay" }],
+  },
+  {
+    date: "Oct 2026",
+    title: "Onplot — Real-Estate Location Intelligence",
+    location: "Full-Stack · Geospatial Microservices",
+    tag: "SWE",
+    badge: "4 FastAPI Services",
+    body: "Engineered a containerized real-estate location intelligence platform for Lucknow corridors using Next.js 16, React 19, MapLibre/Leaflet/Google Maps, Turf.js, and 4 Python FastAPI microservices (API Gateway, Property, Inquiry, Geo) backed by PostGIS, UP Bhulekh cadastral records, and an algorithmic Best Match Score (0–100%) engine.",
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/Onplot" },
+      { label: "View in Projects", href: "/projects#work" },
+    ],
+  },
   {
     date: "Aug 2026 — Present",
     title: "AI Enabled Monocular Gait Analysis",
@@ -37,9 +91,7 @@ const entries: Entry[] = [
     tag: "DS",
     badge: "AIR 698",
     body: "Secured All India Rank 698 with an overall benchmark score of 0.983906 out of thousands of top engineering teams across India in the Amazon ML Challenge 2026 with team members from VIT (Anshik Kumar Tiwari, Aryan Mahawar, Kartik Patel, Divyanshu Sharma). Built deep multi-modal tabular & predictive pipelines for high-precision estimation.",
-    links: [
-      { label: "LinkedIn Profile", href: "https://www.linkedin.com/in/mr-divyanshu/" },
-    ],
+    links: [{ label: "LinkedIn Profile", href: "https://www.linkedin.com/in/mr-divyanshu/" }],
   },
   {
     date: "Jul 2026",
@@ -62,28 +114,39 @@ const entries: Entry[] = [
     tag: "Quant",
     badge: "AIR 6 · World 26",
     body: "Secured All India Rank 6 and World Rank 26 out of 150,000+ teams globally representing VIT at the WorldQuant International Quant Championship 2026 National Finals in Mumbai with Team Simpson's Paradox.",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/mr-divyanshu/" },
-    ],
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/mr-divyanshu/" }],
     images: [
       { src: iqcPhoto1, alt: "WorldQuant IQC 2026 National Finals Team Photo 1" },
       { src: iqcPhoto2, alt: "WorldQuant IQC 2026 National Finals Team Photo 2" },
     ],
   },
   {
-    date: "May 2025 — Mar 2026",
+    date: "Mar 2026 — Present",
+    title: "Node.js Core — PR #63491 & PR #63651",
+    location: "Open Source · nodejs/node",
+    tag: "SWE",
+    badge: "Open Source",
+    body: "Fixed a fatal Node.js REPL crash affecting asm.js modules via a can_call_into_js() guard and deferred SetImmediate warning emission (PR #63491, merged by James M Snell), and eliminated recursive APM instrumentation overhead in diagnostics_channel via lazy opt-in AsyncLocalStorage initialization (PR #63651).",
+    links: [
+      {
+        label: "PR #63491 ↗",
+        href: "https://github.com/nodejs/node/pull/63491#issuecomment-4543021213",
+      },
+      { label: "PR #63651 ↗", href: "https://github.com/nodejs/node/pull/63651" },
+    ],
+  },
+  {
+    date: "May 2025 — Nov 2026",
     title: "RideHub",
     location: "Full-stack · SWE",
-    badge: "Shipped",
+    badge: "Shipped + APK",
     tag: "SWE",
-    body: "Built a unified ride aggregation platform with Next.js 15, FastAPI, and PostgreSQL, combining five transport services with real-road routing, trip history, and cross-platform mobile support.",
+    body: "Built a unified ride aggregation platform with Next.js 15, FastAPI, PostgreSQL/Supabase, OSRM routing, Apollo Client GraphQL caching, TomTom/HERE failover, security test suite, and Android APK packaging via Capacitor.",
     links: [
       { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/RideHub" },
       { label: "Read Story", href: "/blog/i-got-lost-in-chennai-then-i-built-ridehub" },
     ],
-    images: [
-      { src: ridehubHome, alt: "RideHub Home Dashboard" },
-    ],
+    images: [{ src: ridehubHome, alt: "RideHub Home Dashboard" }],
   },
   {
     date: "Dec 2025 — Feb 2026",
@@ -91,21 +154,24 @@ const entries: Entry[] = [
     location: "Computer Vision · Adaptive AI",
     tag: "CV",
     badge: "Open Source",
-    body: "Adaptive traffic signal control system combining real-time weather parameters with computer vision to dynamically adjust signal timings, green clearance intervals, and vehicle detection under adverse conditions (heavy rain, fog, low light).",
+    body: "Adaptive traffic sign recognition system combining 6-condition synthetic weather augmentation with EfficientNetB3, reaching 98.98% GTSRB validation accuracy and 94.8% BTSD Top-1 (+86.2pp transfer lead).",
     links: [
-      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/Weather_Based_Traffic_signal_model" },
+      {
+        label: "GitHub ↗",
+        href: "https://github.com/DivyanshuX9/Weather_Based_Traffic_signal_model",
+      },
       { label: "Read Case Study", href: "/blog/weather-based-traffic-signal-model" },
     ],
   },
   {
     date: "Aug 2025 — Oct 2025",
-    title: "NABHA Health",
-    location: "SWE + Applied AI · SIH 2025",
+    title: "NABHA Health — SIH 2025 Qualifier",
+    location: "SWE + Applied AI · VITISH'25",
     tag: "AI",
-    badge: "SIH Qualifier",
-    body: "Voice-based intake, RAG summaries with Gemini API, and appointment flow integrations for rural-first healthcare. Built for Smart India Hackathon 2025.",
+    badge: "Top 50 / 864",
+    body: "Led a 6-member team to Top 50 out of 864 teams at VITISH'25 (SIH Problem Statement SIH25018) with voice-assisted triage, adaptive monitoring, and doctor/pharmacy portals for 173 rural villages.",
     links: [
-      { label: "GitHub", href: "https://github.com/DivyanshuX9" },
+      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/NabhaSIH" },
       { label: "Read Story", href: "/blog/nabha-what-happens-when-technology-stops-assuming" },
     ],
   },
@@ -114,21 +180,19 @@ const entries: Entry[] = [
     title: "Walmart Sales Prediction",
     location: "Data Science · Forecasting",
     tag: "DS",
-    body: "Stacking regressor pipeline (XGBoost + Random Forest) with R² 0.965 and strong MAE reduction over linear baseline after feature engineering and EDA.",
+    body: "Stacking regressor pipeline (XGBoost + Random Forest) with R² 0.965 and 87% MAE reduction ($434K to $57K) over linear baseline after feature engineering and EDA.",
     links: [
       { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/Walmart-Sales-Prediction" },
       { label: "Read Analysis", href: "/blog/walmart-sales-model-stacking-vs-linear" },
     ],
   },
   {
-    date: "Mar 2025",
+    date: "Mar 2025 — Apr 2026",
     title: "RBAC-DocEncryption",
     location: "Security Engineering",
     tag: "Security",
-    body: "Blockchain-audited document security with AES-256-GCM field-level encryption, SHA-256 tamper checks, and role-based selective decryption.",
-    links: [
-      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/RBAC-DocEncryption" },
-    ],
+    body: "Role-based document security with Gemini API + OpenCV region detection, AES-256-GCM field-level encryption, and SHA-256 access audit logs on an append-only Solidity contract via Hardhat.",
+    links: [{ label: "GitHub ↗", href: "https://github.com/DivyanshuX9/RBAC-DocEncryption" }],
   },
   {
     date: "Ongoing",
@@ -136,9 +200,7 @@ const entries: Entry[] = [
     location: "LinkedIn",
     tag: "Log",
     body: "Project demos, architecture notes, and internship-ready learnings from SWE and Data Science work.",
-    links: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/mr-divyanshu/" },
-    ],
+    links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/mr-divyanshu/" }],
   },
 ];
 
@@ -156,10 +218,7 @@ export function CurrentWorkTimeline() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <section
-      id="timeline"
-      className="border-t border-border bg-background py-16 sm:py-20 md:py-24"
-    >
+    <section id="timeline" className="border-t border-border bg-background py-16 sm:py-20 md:py-24">
       <div className="container-edge">
         <Reveal>
           <div className="flex items-baseline justify-between border-b border-border pb-6">
@@ -231,7 +290,13 @@ export function CurrentWorkTimeline() {
                         className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:border-foreground/40 hover:bg-surface active:scale-95 shadow-2xs"
                       >
                         <span>{link.label}</span>
-                        <svg className="size-3 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <svg
+                          className="size-3 opacity-60"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
                           <path d="M7 17L17 7M17 7H7M17 7v10" />
                         </svg>
                       </a>
@@ -317,7 +382,13 @@ export function CurrentWorkTimeline() {
                           className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/50 px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] text-foreground transition-all hover:bg-surface hover:border-foreground/30 active:scale-95"
                         >
                           {link.label}
-                          <svg className="size-2.5 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <svg
+                            className="size-2.5 opacity-60"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                          >
                             <path d="M7 17L17 7M17 7H7M17 7v10" />
                           </svg>
                         </a>

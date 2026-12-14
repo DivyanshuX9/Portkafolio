@@ -220,7 +220,12 @@ function NabhaCompanion({ progress }: { progress: number }) {
             <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:16px_16px]" />
 
             {/* Simulated ECG Line SVG */}
-            <svg className="w-full h-10 text-rose-500" viewBox="0 0 300 40" fill="none" preserveAspectRatio="none">
+            <svg
+              className="w-full h-10 text-rose-500"
+              viewBox="0 0 300 40"
+              fill="none"
+              preserveAspectRatio="none"
+            >
               <motion.path
                 d="M 0 20 L 40 20 L 50 10 L 60 30 L 70 5 L 80 35 L 90 20 L 150 20 L 160 10 L 170 30 L 180 5 L 190 35 L 200 20 L 300 20"
                 stroke="currentColor"
@@ -326,7 +331,11 @@ function StarsCompanion({ progress }: { progress: number }) {
 
             {/* Constellation Connector Line */}
             {constellationDrawn && (
-              <svg className="absolute inset-0 size-full text-cyan-400/60" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <svg
+                className="absolute inset-0 size-full text-cyan-400/60"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+              >
                 <motion.path
                   d="M 20 30 L 38 45 L 50 35 L 65 60 L 82 25"
                   stroke="currentColor"
@@ -516,13 +525,21 @@ function TrafficCompanion({ progress }: { progress: number }) {
         <div className="flex items-center gap-4">
           {/* Animated Traffic Light */}
           <div className="flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-2 shadow-xs">
-            <span className={`size-3 rounded-full transition-opacity ${light === "red" ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-rose-500/20"}`} />
-            <span className={`size-3 rounded-full transition-opacity ${light === "yellow" ? "bg-amber-500 shadow-[0_0_8px_#f59e0b]" : "bg-amber-500/20"}`} />
-            <span className={`size-3 rounded-full transition-opacity ${light === "green" ? "bg-emerald-500 shadow-[0_0_8px_#10b981]" : "bg-emerald-500/20"}`} />
+            <span
+              className={`size-3 rounded-full transition-opacity ${light === "red" ? "bg-rose-500 shadow-[0_0_8px_#f43f5e]" : "bg-rose-500/20"}`}
+            />
+            <span
+              className={`size-3 rounded-full transition-opacity ${light === "yellow" ? "bg-amber-500 shadow-[0_0_8px_#f59e0b]" : "bg-amber-500/20"}`}
+            />
+            <span
+              className={`size-3 rounded-full transition-opacity ${light === "green" ? "bg-emerald-500 shadow-[0_0_8px_#10b981]" : "bg-emerald-500/20"}`}
+            />
           </div>
           <div>
             <p className="text-xs font-semibold text-foreground">Adaptive Signal Control</p>
-            <p className="text-[11px] text-muted-foreground">Computer Vision adjusting green duration in rain.</p>
+            <p className="text-[11px] text-muted-foreground">
+              Computer Vision adjusting green duration in rain.
+            </p>
           </div>
         </div>
 
@@ -555,9 +572,7 @@ function SecurityCompanion({ progress }: { progress: number }) {
             Story Companion // Role-Based Cryptographic Boundary
           </span>
         </div>
-        <span className="text-[10px] font-mono text-emerald-500 font-semibold">
-          AES-256 GCM
-        </span>
+        <span className="text-[10px] font-mono text-emerald-500 font-semibold">AES-256 GCM</span>
       </div>
 
       <div className="mt-4 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -566,7 +581,9 @@ function SecurityCompanion({ progress }: { progress: number }) {
             type="button"
             onClick={() => {
               setLocked((l) => !l);
-              toast.success(locked ? "🔓 Document decrypted via Role Key" : "🔒 Vault locked & audit logged");
+              toast.success(
+                locked ? "🔓 Document decrypted via Role Key" : "🔒 Vault locked & audit logged",
+              );
             }}
             className="flex size-14 items-center justify-center rounded-2xl border border-border bg-surface text-2xl shadow-xs hover:scale-105 active:scale-95 transition-transform"
           >
@@ -576,7 +593,9 @@ function SecurityCompanion({ progress }: { progress: number }) {
             <p className="text-xs font-semibold text-foreground">
               {locked ? "Encrypted State: Key Required" : "Decrypted: Auditor Access Granted"}
             </p>
-            <p className="text-[11px] text-muted-foreground">Click the vault lock to simulate key rotation.</p>
+            <p className="text-[11px] text-muted-foreground">
+              Click the vault lock to simulate key rotation.
+            </p>
           </div>
         </div>
 
@@ -596,17 +615,19 @@ function SecurityCompanion({ progress }: { progress: number }) {
 
 function GaitAnalysisCompanion({ progress }: { progress: number }) {
   const [showFlow, setShowFlow] = useState(true);
-  const [selectedClass, setSelectedClass] = useState<"Normal" | "Stroke" | "CP" | "Myopathic">("Normal");
+  const [selectedClass, setSelectedClass] = useState<"Normal" | "Stroke" | "CP" | "Myopathic">(
+    "Normal",
+  );
 
   const stridePhase = Math.round(progress % 100);
   const phaseName =
     stridePhase < 20
       ? "Heel Strike (0–20%)"
       : stridePhase < 50
-      ? "Mid-Stance Support (20–50%)"
-      : stridePhase < 80
-      ? "Terminal Toe-Off (50–80%)"
-      : "Forward Swing (80–100%)";
+        ? "Mid-Stance Support (20–50%)"
+        : stridePhase < 80
+          ? "Terminal Toe-Off (50–80%)"
+          : "Forward Swing (80–100%)";
 
   const classData = {
     Normal: { speed: "3.89", sparc: "-14.07", label: "Healthy Bilateral Symmetry" },
@@ -641,19 +662,49 @@ function GaitAnalysisCompanion({ progress }: { progress: number }) {
               <g opacity="0.45" stroke="#38BDF8" strokeWidth="1.2">
                 <path d="M 25 35 L 35 30 M 75 35 L 65 30" strokeDasharray="2,2" />
                 <path d="M 20 85 L 15 95 M 80 85 L 85 95" strokeDasharray="2,2" />
-                <circle cx="50" cy="55" r="32" stroke="#38BDF8" strokeWidth="0.8" fill="none" strokeDasharray="3,3" opacity="0.3" />
+                <circle
+                  cx="50"
+                  cy="55"
+                  r="32"
+                  stroke="#38BDF8"
+                  strokeWidth="0.8"
+                  fill="none"
+                  strokeDasharray="3,3"
+                  opacity="0.3"
+                />
               </g>
             )}
-
             {/* Head */}
             <circle cx="50" cy="18" r="8" fill="#3B82F6" stroke="#60A5FA" strokeWidth="1.5" />
-
             {/* Torso & Pelvis Origin */}
-            <line x1="50" y1="26" x2="50" y2="58" stroke="#93C5FD" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="38" y1="32" x2="62" y2="32" stroke="#93C5FD" strokeWidth="2" strokeLinecap="round" />
-            <line x1="42" y1="58" x2="58" y2="58" stroke="#60A5FA" strokeWidth="2.5" strokeLinecap="round" />
+            <line
+              x1="50"
+              y1="26"
+              x2="50"
+              y2="58"
+              stroke="#93C5FD"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <line
+              x1="38"
+              y1="32"
+              x2="62"
+              y2="32"
+              stroke="#93C5FD"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <line
+              x1="42"
+              y1="58"
+              x2="58"
+              y2="58"
+              stroke="#60A5FA"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
             <circle cx="50" cy="58" r="2.5" fill="#F59E0B" /> {/* Pelvis Center Origin */}
-
             {/* Arms (Cycling with sine waves) */}
             <motion.line
               x1="38"
@@ -677,7 +728,6 @@ function GaitAnalysisCompanion({ progress }: { progress: number }) {
               strokeWidth="2"
               strokeLinecap="round"
             />
-
             {/* Left Leg: Hip -> Knee -> Ankle */}
             <motion.line
               x1="42"
@@ -701,7 +751,6 @@ function GaitAnalysisCompanion({ progress }: { progress: number }) {
               strokeWidth="2"
               strokeLinecap="round"
             />
-
             {/* Right Leg: Hip -> Knee -> Ankle */}
             <motion.line
               x1="58"
@@ -725,14 +774,15 @@ function GaitAnalysisCompanion({ progress }: { progress: number }) {
               strokeWidth="2"
               strokeLinecap="round"
             />
-
             {/* Feet / Toes */}
             <circle cx="30" cy="110" r="2" fill="#38BDF8" />
             <circle cx="70" cy="110" r="2" fill="#60A5FA" />
           </svg>
 
           {/* Scale Legend */}
-          <span className="absolute bottom-1 right-2 text-[8px] font-mono text-zinc-500">100-step cycle</span>
+          <span className="absolute bottom-1 right-2 text-[8px] font-mono text-zinc-500">
+            100-step cycle
+          </span>
         </div>
 
         {/* Right: Live Biomechanics Telemetry Dashboard */}
@@ -766,19 +816,26 @@ function GaitAnalysisCompanion({ progress }: { progress: number }) {
           {/* Telemetry Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
             <div className="rounded-xl border border-border bg-surface/60 p-2.5">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Rel. Speed</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
+                Rel. Speed
+              </span>
               <span className="font-mono font-bold text-foreground text-sm">
-                {classData[selectedClass].speed} <span className="text-[9px] font-normal text-muted-foreground">units/s</span>
+                {classData[selectedClass].speed}{" "}
+                <span className="text-[9px] font-normal text-muted-foreground">units/s</span>
               </span>
             </div>
             <div className="rounded-xl border border-border bg-surface/60 p-2.5">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">SPARC Metric</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
+                SPARC Metric
+              </span>
               <span className="font-mono font-bold text-foreground text-sm">
                 {classData[selectedClass].sparc}
               </span>
             </div>
             <div className="col-span-2 sm:col-span-1 rounded-xl border border-border bg-surface/60 p-2.5">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">Cadence (FPS)</span>
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
+                Cadence (FPS)
+              </span>
               <span className="font-mono font-bold text-foreground text-sm">
                 108 <span className="text-[9px] font-normal text-muted-foreground">steps/m</span>
               </span>
@@ -791,7 +848,9 @@ function GaitAnalysisCompanion({ progress }: { progress: number }) {
               type="button"
               onClick={() => {
                 setShowFlow((f) => !f);
-                toast.success(showFlow ? "Optical flow vectors hidden" : "28-D RAFT Optical flow active");
+                toast.success(
+                  showFlow ? "Optical flow vectors hidden" : "28-D RAFT Optical flow active",
+                );
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-surface active:scale-95 transition-all"
             >
@@ -820,4 +879,3 @@ function GenericReadingCompanion({ progress }: { progress: number }) {
     </div>
   );
 }
-

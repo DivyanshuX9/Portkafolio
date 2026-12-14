@@ -4,14 +4,31 @@ import { Reveal } from "./Reveal";
 export type StatBadge = {
   label: string;
   value: string;
-  badgeType?: "projects" | "sih" | "stack" | "patent" | "node" | "iqc" | "articles" | "time" | "session" | "timezone" | "response";
+  badgeType?:
+    | "projects"
+    | "sih"
+    | "stack"
+    | "patent"
+    | "node"
+    | "iqc"
+    | "articles"
+    | "time"
+    | "session"
+    | "timezone"
+    | "response";
 };
 
 function BadgeIcon({ type }: { type?: StatBadge["badgeType"] }) {
   switch (type) {
     case "projects":
       return (
-        <svg className="size-4 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-blue-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.71 1.26-1.55 1.5-2.5L4.5 16.5z" />
           <path d="M12 15l-3-3m0 0l-5.5 5.5m5.5-5.5l9-9a2.12 2.12 0 013 3l-9 9z" />
         </svg>
@@ -19,28 +36,52 @@ function BadgeIcon({ type }: { type?: StatBadge["badgeType"] }) {
     case "sih":
     case "iqc":
       return (
-        <svg className="size-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-amber-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <circle cx="12" cy="8" r="6" />
           <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
         </svg>
       );
     case "patent":
       return (
-        <svg className="size-4 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-violet-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
           <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
         </svg>
       );
     case "node":
       return (
-        <svg className="size-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-emerald-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <circle cx="12" cy="12" r="10" />
           <path d="M12 2a14.5 14.5 0 000 20M2 12h20" />
         </svg>
       );
     case "articles":
       return (
-        <svg className="size-4 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-cyan-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 01-2.5-2.5z" />
           <path d="M6 6h10M6 10h10M6 14h6" />
         </svg>
@@ -48,21 +89,39 @@ function BadgeIcon({ type }: { type?: StatBadge["badgeType"] }) {
     case "session":
     case "time":
       return (
-        <svg className="size-4 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-indigo-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <circle cx="12" cy="12" r="10" />
           <path d="M12 6v6l4 2" />
         </svg>
       );
     case "timezone":
       return (
-        <svg className="size-4 text-teal-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-teal-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <circle cx="12" cy="12" r="10" />
           <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
         </svg>
       );
     case "response":
       return (
-        <svg className="size-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-rose-500"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <path d="M22 13V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12c0 1.1.9 2 2 2h8" />
           <path d="M22 7l-10 7L2 7" />
           <path d="M16 19l2 2 4-4" />
@@ -70,7 +129,13 @@ function BadgeIcon({ type }: { type?: StatBadge["badgeType"] }) {
       );
     default:
       return (
-        <svg className="size-4 text-foreground/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <svg
+          className="size-4 text-foreground/70"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
         </svg>
       );
@@ -116,16 +181,11 @@ export function PageHeaderHero({
                 <div key={idx} className="flex items-center gap-2">
                   {idx > 0 && <span className="opacity-40">/</span>}
                   {item.href ? (
-                    <Link
-                      to={item.href}
-                      className="transition-colors hover:text-foreground"
-                    >
+                    <Link to={item.href} className="transition-colors hover:text-foreground">
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="font-semibold text-foreground">
-                      {item.label}
-                    </span>
+                    <span className="font-semibold text-foreground">{item.label}</span>
                   )}
                 </div>
               ))}
@@ -133,7 +193,9 @@ export function PageHeaderHero({
 
             <div className="flex items-center gap-2 rounded-full border border-border/80 bg-surface/70 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-foreground shadow-2xs backdrop-blur-md">
               <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>[{sectionIndex}] {eyebrow}</span>
+              <span>
+                [{sectionIndex}] {eyebrow}
+              </span>
             </div>
           </div>
         </Reveal>

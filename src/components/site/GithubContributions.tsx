@@ -2,14 +2,9 @@ import pullSharkBadge from "@/assests/badges/pull-shark.png";
 import quickdrawBadge from "@/assests/badges/quickdraw--light-medium-.png";
 import yoloBadge from "@/assests/badges/yolo.png";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useQuery } from "@tanstack/react-query";
-import {
-    eachDayOfInterval,
-    formatDistanceToNow,
-    startOfDay,
-    startOfWeek,
-    subDays,
-} from "date-fns";
+import { eachDayOfInterval, formatDistanceToNow, startOfDay, startOfWeek, subDays } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import "./github-contributions.css";
@@ -38,8 +33,7 @@ type ContributionResponse = {
 import githubCacheSnapshot from "@/content/github-cache.json";
 
 const githubUsername = import.meta.env.VITE_GITHUB_USERNAME ?? "DivyanshuX9";
-const githubApiBase =
-  import.meta.env.VITE_GITHUB_API_BASE ?? "https://api.github.com";
+const githubApiBase = import.meta.env.VITE_GITHUB_API_BASE ?? "https://api.github.com";
 const githubContributionsApiUrl = `https://github-contributions-api.jogruber.de/v4/${githubUsername}`;
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -55,7 +49,9 @@ function getLocalCache<T>(key: string, maxAgeMs: number = ONE_DAY_MS): T | null 
     if (parsed && typeof parsed.at === "number" && Date.now() - parsed.at < maxAgeMs) {
       return parsed.data as T;
     }
-  } catch {}
+  } catch {
+    // ignore
+  }
   return null;
 }
 
@@ -63,7 +59,9 @@ function setLocalCache<T>(key: string, data: T): void {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(key, JSON.stringify({ at: Date.now(), data }));
-  } catch {}
+  } catch {
+    // ignore
+  }
 }
 
 async function cachedJson<T>(
@@ -123,31 +121,44 @@ async function cachedJson<T>(
   return request;
 }
 
-const levelStyle = [
-  "bg-[#ebedf0]",
-  "bg-[#9be9a8]",
-  "bg-[#40c463]",
-  "bg-[#30a14e]",
-  "bg-[#216e39]",
-];
+const levelStyle = ["bg-[#ebedf0]", "bg-[#9be9a8]", "bg-[#40c463]", "bg-[#30a14e]", "bg-[#216e39]"];
 
 function StatSkeleton() {
   return <Skeleton className="mt-2 h-8 w-14 rounded-none" />;
 }
 
-const dayAxisLabels: Array<string | null> = [
-  null,
-  "Mon",
-  null,
-  "Wed",
-  null,
-  "Fri",
-  null,
-];
-const profileBadges = [
-  { src: pullSharkBadge, alt: "GitHub Pull Shark achievement badge" },
-  { src: quickdrawBadge, alt: "GitHub Quickdraw achievement badge" },
-  { src: yoloBadge, alt: "GitHub YOLO achievement badge" },
+const dayAxisLabels: Array<string | null> = [null, "Mon", null, "Wed", null, "Fri", null];
+
+type BadgeItem = {
+  id: string;
+  name: string;
+  src: string;
+  alt: string;
+  count?: number;
+};
+
+const defaultBadges: BadgeItem[] = [
+  {
+    id: "pull-shark",
+    name: "Pull Shark",
+    src: pullSharkBadge,
+    alt: "GitHub Pull Shark achievement badge",
+    count: 2,
+  },
+  {
+    id: "quickdraw",
+    name: "Quickdraw",
+    src: quickdrawBadge,
+    alt: "GitHub Quickdraw achievement badge",
+    count: 1,
+  },
+  {
+    id: "yolo",
+    name: "YOLO",
+    src: yoloBadge,
+    alt: "GitHub YOLO achievement badge",
+    count: 1,
+  },
 ];
 
 export function GithubContributions() {
@@ -166,12 +177,75 @@ export function GithubContributions() {
   }, []);
 
   const initialContributions = useMemo(() => {
-    const local = getLocalCache<ContributionResponse>(
-      `gh_contrib_${githubUsername}`,
-      ONE_DAY_MS,
-    );
+    const local = getLocalCache<ContributionResponse>(`gh_contrib_${githubUsername}`, ONE_DAY_MS);
     if (local) return local;
     return githubCacheSnapshot.contributions as unknown as ContributionResponse;
+  }, []);
+
+  const badgesList: BadgeItem[] = useMemo(() => {
+    const cachedBadges = (
+      githubCacheSnapshot as {
+        badges?: Array<{
+          id?: string;
+          name?: string;
+          count?: number;
+          icon?: string;
+          src?: string;
+          alt?: string;
+        }>;
+      }
+    )?.badges;
+
+    if (!cachedBadges || !Array.isArray(cachedBadges) || cachedBadges.length === 0) {
+      return defaultBadges;
+    }
+
+    const KNOWN_IMAGES: Record<string, string> = {
+      "pull-shark": pullSharkBadge,
+      pullshark: pullSharkBadge,
+      quickdraw: quickdrawBadge,
+      yolo: yoloBadge,
+    };
+
+    const result: BadgeItem[] = [];
+    const seen = new Set<string>();
+
+    for (const defBadge of defaultBadges) {
+      const match = cachedBadges.find(
+        (b) =>
+          (b.id && b.id.toLowerCase() === defBadge.id.toLowerCase()) ||
+          (b.name && b.name.toLowerCase() === defBadge.name.toLowerCase()),
+      );
+      if (match) {
+        seen.add(defBadge.id.toLowerCase());
+        if (match.id) seen.add(match.id.toLowerCase());
+        result.push({
+          ...defBadge,
+          name: match.name || defBadge.name,
+          count: typeof match.count === "number" ? match.count : defBadge.count,
+        });
+      } else {
+        seen.add(defBadge.id.toLowerCase());
+        result.push(defBadge);
+      }
+    }
+
+    for (const b of cachedBadges) {
+      const idKey = (b.id || b.name || "").toLowerCase();
+      if (idKey && !seen.has(idKey)) {
+        seen.add(idKey);
+        const name = b.name || b.id || "GitHub Achievement";
+        result.push({
+          id: b.id || idKey,
+          name,
+          src: b.src || b.icon || KNOWN_IMAGES[idKey] || pullSharkBadge,
+          alt: b.alt || `GitHub ${name} achievement badge`,
+          count: typeof b.count === "number" ? b.count : 1,
+        });
+      }
+    }
+
+    return result;
   }, []);
 
   const { data, isLoading, isError, dataUpdatedAt } = useQuery({
@@ -280,12 +354,9 @@ export function GithubContributions() {
     const endDate = startOfDay(new Date());
     const startDate = startOfWeek(subDays(endDate, 364), { weekStartsOn: 0 });
     const days = eachDayOfInterval({ start: startDate, end: endDate });
-    const entries = new Map(
-      contributionData?.contributions.map((day) => [day.date, day]) ?? [],
-    );
+    const entries = new Map(contributionData?.contributions.map((day) => [day.date, day]) ?? []);
 
-    const weeks: Array<Array<{ date: Date; count: number; level: number }>> =
-      [];
+    const weeks: Array<Array<{ date: Date; count: number; level: number }>> = [];
 
     for (let index = 0; index < days.length; index += 7) {
       const week = days.slice(index, index + 7).map((date) => {
@@ -300,10 +371,7 @@ export function GithubContributions() {
       weeks.push(week);
     }
 
-    const monthLabels: (string | null)[] = Array.from(
-      { length: weeks.length },
-      () => null,
-    );
+    const monthLabels: (string | null)[] = Array.from({ length: weeks.length }, () => null);
     weeks.forEach((week, weekIndex) => {
       const monthStartDay = week.find((d) => d.date.getDate() === 1);
       if (monthStartDay) {
@@ -318,17 +386,11 @@ export function GithubContributions() {
       return sum + (entry?.count ?? 0);
     }, 0);
 
-    const activeDays =
-      contributionData?.contributions.filter((day) => day.count > 0).length ??
-      0;
-    const peakDay =
-      contributionData?.contributions.reduce<ContributionDay | null>(
-        (best, day) => {
-          if (!best || day.count > best.count) return day;
-          return best;
-        },
-        null,
-      );
+    const activeDays = contributionData?.contributions.filter((day) => day.count > 0).length ?? 0;
+    const peakDay = contributionData?.contributions.reduce<ContributionDay | null>((best, day) => {
+      if (!best || day.count > best.count) return day;
+      return best;
+    }, null);
 
     return {
       weeks,
@@ -362,8 +424,7 @@ export function GithubContributions() {
           <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:pb-6">
             <p className="eyebrow">[ Sec. 06 ] Live GitHub profile</p>
             <p className="hidden text-[11px] uppercase tracking-[0.2em] text-muted-foreground md:block">
-              @{githubUsername} ·{" "}
-              {isError ? "offline snapshot" : `updated ${updatedLabel}`}
+              @{githubUsername} · {isError ? "offline snapshot" : `updated ${updatedLabel}`}
             </p>
           </div>
         </Reveal>
@@ -379,10 +440,7 @@ export function GithubContributions() {
                     className="cursor-pointer hover:opacity-80 transition-opacity"
                   >
                     <img
-                      src={
-                        profile?.avatar_url ??
-                        `https://github.com/${githubUsername}.png`
-                      }
+                      src={profile?.avatar_url ?? `https://github.com/${githubUsername}.png`}
                       alt={`${name} GitHub avatar`}
                       className="size-16 shrink-0 rounded-full border border-border object-cover shadow-sm"
                       loading="lazy"
@@ -419,11 +477,7 @@ export function GithubContributions() {
               </div>
 
               {isReady ? (
-                bio && (
-                  <p className="max-w-md text-[15px] leading-relaxed text-foreground">
-                    {bio}
-                  </p>
-                )
+                bio && <p className="max-w-md text-[15px] leading-relaxed text-foreground">{bio}</p>
               ) : (
                 <Skeleton className="h-16 w-full max-w-md rounded-2xl" />
               )}
@@ -459,11 +513,7 @@ export function GithubContributions() {
                       Public repos
                     </dt>
                     <dd className="mt-2 font-display text-3xl font-semibold tabular-nums text-foreground">
-                      {isLoading ? (
-                        <StatSkeleton />
-                      ) : (
-                        (profile?.public_repos ?? "—")
-                      )}
+                      {isLoading ? <StatSkeleton /> : (profile?.public_repos ?? "—")}
                     </dd>
                   </div>
                   <div>
@@ -492,23 +542,51 @@ export function GithubContributions() {
                   </div>
                 </dl>
 
-                <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-                  {profileBadges.map((badge) => (
-                    <a
-                      key={badge.src}
-                      href={repoLink}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <img
-                        src={badge.src}
-                        alt={badge.alt}
-                        className="size-12 rounded-full border border-border object-cover md:size-16"
-                        loading="lazy"
-                      />
-                    </a>
-                  ))}
-                </div>
+                <TooltipProvider delayDuration={100}>
+                  <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+                    {badgesList.map((badge) => {
+                      const hasMultiplier = Boolean(badge.count && badge.count > 1);
+                      return (
+                        <Tooltip key={badge.id}>
+                          <TooltipTrigger asChild>
+                            <a
+                              href={repoLink}
+                              target="_blank"
+                              rel="noreferrer"
+                              title={badge.name}
+                              aria-label={
+                                hasMultiplier ? `${badge.name} x${badge.count}` : badge.name
+                              }
+                              className="group relative inline-flex shrink-0 transition-transform duration-200 hover:scale-105"
+                            >
+                              <div className="relative size-12 md:size-16">
+                                <img
+                                  src={badge.src}
+                                  alt={badge.alt}
+                                  title={badge.name}
+                                  className="size-full rounded-full border border-border object-cover shadow-sm transition-shadow group-hover:shadow-md"
+                                  loading="lazy"
+                                />
+                                {hasMultiplier && (
+                                  <span
+                                    data-testid={`badge-multiplier-${badge.id}`}
+                                    className="absolute -bottom-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-border bg-background px-1.5 text-[10px] font-bold leading-none text-foreground shadow-sm tabular-nums select-none"
+                                    aria-label={`Multiplier x${badge.count}`}
+                                  >
+                                    x{badge.count}
+                                  </span>
+                                )}
+                              </div>
+                            </a>
+                          </TooltipTrigger>
+                          <TooltipContent side="top">
+                            <p className="text-xs font-medium">{badge.name}</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      );
+                    })}
+                  </div>
+                </TooltipProvider>
               </div>
             </div>
           </Reveal>
@@ -557,10 +635,7 @@ export function GithubContributions() {
                     </button>
                   </div>
                 </div>
-                <div
-                  ref={scrollRef}
-                  className="github-contributions-scroll pb-3"
-                >
+                <div ref={scrollRef} className="github-contributions-scroll pb-3">
                   <div className="github-contributions-graph">
                     <div className="mb-3 flex gap-2">
                       <div className="w-7 shrink-0" />
@@ -584,10 +659,7 @@ export function GithubContributions() {
                         <div className="w-7 shrink-0">
                           <div className="flex flex-col gap-0.5 text-[9px] sm:text-[10px] leading-none text-muted-foreground">
                             {dayAxisLabels.map((label, index) => (
-                              <span
-                                key={index}
-                                className="h-2 sm:h-2.5 md:h-3.5"
-                              >
+                              <span key={index} className="h-2 sm:h-2.5 md:h-3.5">
                                 {label}
                               </span>
                             ))}
@@ -666,11 +738,7 @@ export function GithubContributions() {
                     Peak day
                   </p>
                   <div className="mt-2 font-display text-3xl font-semibold text-foreground">
-                    {contributionData ? (
-                      (graph.peakDay?.count ?? 0)
-                    ) : (
-                      <StatSkeleton />
-                    )}
+                    {contributionData ? (graph.peakDay?.count ?? 0) : <StatSkeleton />}
                   </div>
                 </div>
                 <div>

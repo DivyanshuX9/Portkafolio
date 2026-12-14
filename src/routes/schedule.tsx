@@ -4,31 +4,30 @@ import { Calendar } from "@/components/ui/calendar";
 import { createFileRoute } from "@tanstack/react-router";
 import { addDays, differenceInCalendarDays, format, isSameDay } from "date-fns";
 import {
-    AlertCircle,
-    Briefcase,
-    Calendar as CalendarIcon,
-    CheckCircle2,
-    Clock,
-    Code,
-    Coffee,
-    Copy,
-    Download,
-    ExternalLink,
-    Globe,
-    Laptop,
-    Mail,
-    RefreshCw,
-    Send,
-    Sparkles,
-    User,
-    Zap
+  AlertCircle,
+  Briefcase,
+  Calendar as CalendarIcon,
+  CheckCircle2,
+  Clock,
+  Code,
+  Coffee,
+  Copy,
+  Download,
+  ExternalLink,
+  Globe,
+  Laptop,
+  Mail,
+  RefreshCw,
+  Send,
+  Sparkles,
+  User,
+  Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
-const calcomUsername =
-  import.meta.env.VITE_CALCOM_USERNAME ?? "divyanshu-sharmax9";
+const calcomUsername = import.meta.env.VITE_CALCOM_USERNAME ?? "divyanshu-sharmax9";
 const calcomBookingUrl = `https://cal.com/${calcomUsername}`;
 
 const meetingTypes = [
@@ -99,13 +98,7 @@ const timezones = [
   { id: "JST", label: "Asia/Tokyo (JST)", offsetMinutes: 540, flag: "🇯🇵" },
 ];
 
-const sectionOptions = [
-  "Project inquiry",
-  "Collaboration",
-  "Speaking",
-  "Hiring",
-  "Other",
-] as const;
+const sectionOptions = ["Project inquiry", "Collaboration", "Speaking", "Hiring", "Other"] as const;
 
 const quickTopicChips = [
   {
@@ -182,16 +175,13 @@ export const Route = createFileRoute("/schedule")({
 
 function SchedulePage() {
   const [viewMode, setViewMode] = useState<"interactive" | "calcom">("interactive");
-  const [selectedType, setSelectedType] = useState<(typeof meetingTypes)[number]>(
-    meetingTypes[1],
-  );
+  const [selectedType, setSelectedType] = useState<(typeof meetingTypes)[number]>(meetingTypes[1]);
   const [date, setDate] = useState<Date | undefined>(() => addDays(new Date(), 1));
   const [time, setTime] = useState("14:00");
   const [timezone, setTimezone] = useState("IST");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [section, setSection] =
-    useState<(typeof sectionOptions)[number]>("Project inquiry");
+  const [section, setSection] = useState<(typeof sectionOptions)[number]>("Project inquiry");
   const [topic, setTopic] = useState("Project discovery & roadmap");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
@@ -206,10 +196,7 @@ function SchedulePage() {
     [timezone],
   );
 
-  const convertedTimeLabel = useMemo(
-    () => formatSlotInTimezone(time, timezone),
-    [time, timezone],
-  );
+  const convertedTimeLabel = useMemo(() => formatSlotInTimezone(time, timezone), [time, timezone]);
 
   const ticketRefId = useMemo(() => {
     return `DX9-${format(selectedDate, "MMdd")}-${time.replace(":", "")}`;
@@ -241,7 +228,9 @@ function SchedulePage() {
   }
 
   function handleCopyInviteDetails() {
-    const attendee = name.trim() ? `${name.trim()} (${email.trim() || "Email not specified"})` : "Guest Attendee";
+    const attendee = name.trim()
+      ? `${name.trim()} (${email.trim() || "Email not specified"})`
+      : "Guest Attendee";
     const text = [
       `📅 Meeting with Divyanshu Sharma`,
       `Format: ${selectedType.title} (${selectedType.badge})`,
@@ -268,7 +257,10 @@ function SchedulePage() {
     const endUtc = new Date(end.getTime() - 5.5 * 60 * 60 * 1000);
 
     const formatUtc = (d: Date) =>
-      d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      d
+        .toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d{3}/, "");
 
     const icsSummary = `${selectedType.title} - Divyanshu Sharma & ${name.trim() || "Guest"}`;
     const icsDescription = `${topic}\n\nNotes: ${body || "1-on-1 session"}\n\nCal.com: ${calcomBookingUrl}`;
@@ -314,7 +306,10 @@ function SchedulePage() {
     const endUtc = new Date(end.getTime() - 5.5 * 60 * 60 * 1000);
 
     const formatUtc = (d: Date) =>
-      d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      d
+        .toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d{3}/, "");
 
     const datesParam = `${formatUtc(startUtc)}/${formatUtc(endUtc)}`;
 
@@ -404,10 +399,7 @@ function SchedulePage() {
         <PageHeaderHero
           sectionIndex="01"
           eyebrow="Interactive Scheduler"
-          breadcrumb={[
-            { label: "Home", href: "/" },
-            { label: "Schedule" },
-          ]}
+          breadcrumb={[{ label: "Home", href: "/" }, { label: "Schedule" }]}
           title="Book a 1-on-1 session or technical sync."
           description="Select your preferred meeting format, pick an interactive date & time slot across timezones, or connect directly through Cal.com."
           stats={[
@@ -673,9 +665,7 @@ function SchedulePage() {
                             mode="single"
                             selected={date}
                             onSelect={(newDate) => newDate && setDate(newDate)}
-                            disabled={(d) =>
-                              d < new Date(new Date().setHours(0, 0, 0, 0))
-                            }
+                            disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
                             className="w-full rounded-2xl border border-border bg-background/70 p-3 shadow-xs"
                           />
                         </div>
@@ -694,10 +684,7 @@ function SchedulePage() {
                           <div className="grid grid-cols-2 gap-2">
                             {timeSlots.map((slot) => {
                               const isSelected = time === slot.time;
-                              const localDisplay = formatSlotInTimezone(
-                                slot.time,
-                                timezone,
-                              );
+                              const localDisplay = formatSlotInTimezone(slot.time, timezone);
                               return (
                                 <button
                                   key={slot.time}
@@ -809,9 +796,7 @@ function SchedulePage() {
                           <select
                             value={section}
                             onChange={(e) =>
-                              setSection(
-                                e.target.value as (typeof sectionOptions)[number],
-                              )
+                              setSection(e.target.value as (typeof sectionOptions)[number])
                             }
                             aria-label="Meeting category"
                             className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-base sm:text-sm text-foreground outline-none transition-colors focus:border-foreground"
@@ -873,7 +858,8 @@ function SchedulePage() {
                                   Meeting Request Sent Successfully!
                                 </h4>
                                 <p className="mt-1 text-xs text-muted-foreground">
-                                  Your request has been logged. Divyanshu will verify calendar availability and send a Google Meet link within 24 hours.
+                                  Your request has been logged. Divyanshu will verify calendar
+                                  availability and send a Google Meet link within 24 hours.
                                 </p>
                               </div>
                             </div>
@@ -1121,7 +1107,9 @@ function SchedulePage() {
                           <span>Preparation Tip</span>
                         </div>
                         <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                          Feel free to attach Figma files, GitHub PRs, or architecture specs directly in your message. Meetings take place over Google Meet with auto-generated links.
+                          Feel free to attach Figma files, GitHub PRs, or architecture specs
+                          directly in your message. Meetings take place over Google Meet with
+                          auto-generated links.
                         </p>
                       </div>
                     </Reveal>
