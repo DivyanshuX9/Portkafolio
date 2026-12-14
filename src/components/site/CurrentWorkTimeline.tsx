@@ -31,19 +31,6 @@ const entries: Entry[] = [
     ],
   },
   {
-    date: "Dec 2026",
-    title: "NabhaSIH — LangChain & Cloudflare Vectorize Clinical RAG",
-    location: "Healthcare · Production Upgrade",
-    tag: "AI",
-    badge: "Live · 81 Vectors",
-    body: "Upgraded NABHA Health into a zero-local-footprint clinical RAG platform deployed across Render and Cloudflare Workers: @langchain/groq LLMs, Workers AI @cf/baai/bge-m3 embeddings, Cloudflare Vectorize (nabha-clinical-kb: 21 WHO IMNCI/ICMR protocols + 60 NIH MedQuAD Q&As), EN/HI/PA + Hinglish triage, clinician SOAP briefs, stock-aware prescription OCR, and Socket.IO WebRTC video consults.",
-    links: [
-      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/NabhaSIH" },
-      { label: "Live App ↗", href: "https://nabha-sih-frontend.onrender.com" },
-      { label: "Read Story", href: "/blog/nabha-what-happens-when-technology-stops-assuming" },
-    ],
-  },
-  {
     date: "Oct 2026 — Nov 2026",
     title: "Lower-Body Pose Estimation Ensemble",
     location: "Computer Vision · Kaggle GPU Benchmark",
@@ -58,18 +45,6 @@ const entries: Entry[] = [
       { label: "View in Projects", href: "/projects#work" },
     ],
     images: [{ src: poseEnsembleImg, alt: "True Zero-Sync Top-3 Pose Ensemble Overlay" }],
-  },
-  {
-    date: "Oct 2026",
-    title: "Onplot — Real-Estate Location Intelligence",
-    location: "Full-Stack · Geospatial Microservices",
-    tag: "SWE",
-    badge: "4 FastAPI Services",
-    body: "Engineered a containerized real-estate location intelligence platform for Lucknow corridors using Next.js 16, React 19, MapLibre/Leaflet/Google Maps, Turf.js, and 4 Python FastAPI microservices (API Gateway, Property, Inquiry, Geo) backed by PostGIS, UP Bhulekh cadastral records, and an algorithmic Best Match Score (0–100%) engine.",
-    links: [
-      { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/Onplot" },
-      { label: "View in Projects", href: "/projects#work" },
-    ],
   },
   {
     date: "Aug 2026 — Present",
@@ -169,9 +144,10 @@ const entries: Entry[] = [
     location: "SWE + Applied AI · VITISH'25",
     tag: "AI",
     badge: "Top 50 / 864",
-    body: "Led a 6-member team to Top 50 out of 864 teams at VITISH'25 (SIH Problem Statement SIH25018) with voice-assisted triage, adaptive monitoring, and doctor/pharmacy portals for 173 rural villages.",
+    body: "Led a 6-member team to Top 50 out of 864 teams at VITISH'25 (SIH Problem Statement SIH25018) building rural telemedicine for 173 villages. Includes an upgraded AI service on Cloudflare Workers (@langchain/groq, Workers AI @cf/baai/bge-m3, Cloudflare Vectorize nabha-clinical-kb with 81 clinical vectors), EN/HI/PA + Hinglish triage, clinician SOAP briefs, stock-aware prescription OCR, and WebRTC consultations.",
     links: [
       { label: "GitHub ↗", href: "https://github.com/DivyanshuX9/NabhaSIH" },
+      { label: "Live App ↗", href: "https://nabha-sih-frontend.onrender.com" },
       { label: "Read Story", href: "/blog/nabha-what-happens-when-technology-stops-assuming" },
     ],
   },

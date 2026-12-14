@@ -1,19 +1,30 @@
+import { useEffect, useState } from "react";
 import { Reveal } from "./Reveal";
 
 import dataScientistResume from "../../assests/Divyanshu_DS_2026.pdf";
 import sweResume from "../../assests/Divyanshu_SWE_RESUME.pdf";
 
-const resumeLinks = [
+type ResumeItem = {
+  title: string;
+  label: string;
+  href: string;
+  note: string;
+  downloadName: string;
+};
+
+const resumeLinks: ResumeItem[] = [
   {
-    label: "Download DS Resume",
+    title: "Data Science & Applied AI Resume",
+    label: "DS Resume",
     href: dataScientistResume,
-    note: "Data science focused version",
+    note: "Data science & applied AI focused version",
     downloadName: "Divyanshu_Sharma_Data_Scientist_Resume.pdf",
   },
   {
-    label: "Download SWE Resume",
+    title: "Software Engineering Resume",
+    label: "SWE Resume",
     href: sweResume,
-    note: "Software engineering version",
+    note: "Full-stack & systems engineering version",
     downloadName: "Divyanshu_Sharma_SWE_Resume.pdf",
   },
 ];
@@ -27,6 +38,17 @@ const socials = [
 ];
 
 export function Contact() {
+  const [previewResume, setPreviewResume] = useState<ResumeItem | null>(null);
+
+  useEffect(() => {
+    if (!previewResume) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewResume(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewResume]);
+
   return (
     <section id="contact" className="border-t border-surface pt-16 pb-8">
       <div className="container-edge">
@@ -87,23 +109,51 @@ export function Contact() {
             </a>
 
             {resumeLinks.map((resume) => (
-              <a
+              <div
                 key={resume.label}
-                href={resume.href}
-                download={resume.downloadName}
-                className="group rounded-2xl border border-border bg-surface/40 p-4 transition-colors hover:bg-surface"
+                className="group flex flex-col justify-between rounded-2xl border border-border bg-surface/40 p-4 transition-colors hover:border-foreground/25 hover:bg-surface/70"
               >
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-                  Resume
-                </p>
-                <p className="mt-2 font-display text-xl font-medium tracking-tight text-ink-deep">
-                  {resume.label}
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{resume.note}</p>
-                <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-ink-deep transition-transform group-hover:translate-x-1">
-                  Download now →
-                </p>
-              </a>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+                    Resume
+                  </p>
+                  <p className="mt-2 font-display text-xl font-medium tracking-tight text-ink-deep">
+                    {resume.label}
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">{resume.note}</p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewResume(resume)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-deep transition-all hover:border-foreground/40 hover:bg-surface active:scale-95"
+                  >
+                    <span>Preview</span>
+                    <svg
+                      className="size-3.5 opacity-75"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+
+                  <a
+                    href={resume.href}
+                    download={resume.downloadName}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ink-deep px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-background transition-opacity hover:opacity-85 active:scale-95"
+                  >
+                    <span>Download</span>
+                    <span aria-hidden>↓</span>
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
         </Reveal>
@@ -141,6 +191,68 @@ export function Contact() {
           <span className="tabular-nums">Index 01 · V.01 · Dec 2026</span>
         </div>
       </div>
+
+      {previewResume && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm"
+          onClick={() => setPreviewResume(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewResume.title}
+        >
+          <div
+            className="flex h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  Resume Preview
+                </p>
+                <h3 className="font-display text-base font-semibold text-foreground sm:text-lg">
+                  {previewResume.title}
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={previewResume.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-surface"
+                >
+                  <span>Open Tab</span>
+                  <span aria-hidden>↗</span>
+                </a>
+                <a
+                  href={previewResume.href}
+                  download={previewResume.downloadName}
+                  className="inline-flex items-center gap-1 rounded-full bg-ink-deep px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-85"
+                >
+                  <span>Download</span>
+                  <span aria-hidden>↓</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewResume(null)}
+                  className="flex size-8 items-center justify-center rounded-full border border-border text-sm text-foreground transition-colors hover:bg-surface"
+                  aria-label="Close resume preview"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 bg-surface/30">
+              <iframe
+                src={`${previewResume.href}#view=FitH`}
+                title={previewResume.title}
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

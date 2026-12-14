@@ -71,38 +71,23 @@ const allProjectsList: Project[] = [
   },
   {
     num: "04",
-    year: "2026",
-    tag: "Full-Stack · Geospatial Microservices",
-    category: "swe",
-    name: "Onplot — Real-Estate Location Intelligence",
-    summary:
-      "Microservices location intelligence platform for urban land and cadastral exploration in Lucknow corridors. Pairs a Next.js 16 + React 19 dual-theme spatial HUD (MapLibre, Leaflet, Google Maps, Turf.js) with 4 Python FastAPI services (API Gateway, Property, Inquiry, Geo) backed by PostgreSQL/PostGIS, UP Bhulekh cadastral records (Khasra/Khatauni & circle rates), and an algorithmic Best Match Score (0–100%) engine.",
-    stack: ["Next.js 16", "React 19", "FastAPI", "PostGIS", "MapLibre", "Docker"],
-    metric: { value: "4 Services", label: "FastAPI + PostGIS" },
-    github: "https://github.com/DivyanshuX9/Onplot",
-    image:
-      "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80",
-    side: "right",
-  },
-  {
-    num: "05",
-    year: "2025 — 2026",
+    year: "Aug — Oct 2025",
     tag: "Healthcare · LangChain & Cloudflare RAG",
     category: "ai",
     name: "NABHA Health (NabhaSIH)",
     summary:
-      "Low-bandwidth-first rural telemedicine and clinical RAG platform serving Nabha, Punjab. Upgraded with a Cloudflare Worker clinical AI engine (@langchain/groq, Workers AI @cf/baai/bge-m3 embeddings, Cloudflare Vectorize nabha-clinical-kb with 81 WHO IMNCI/ICMR & NIH MedQuAD vectors), FastAPI + LangGraph eval service, EN/HI/PA + Hinglish triage, clinician SOAP briefs, stock-aware prescription OCR, and Socket.IO WebRTC video consultations.",
+      "Low-bandwidth-first rural telemedicine and clinical RAG platform built for Smart India Hackathon 2025 serving Nabha, Punjab, with an upgraded AI clinical service on Cloudflare Workers (@langchain/groq, Workers AI @cf/baai/bge-m3 embeddings, Cloudflare Vectorize nabha-clinical-kb with 81 WHO IMNCI/ICMR & NIH MedQuAD vectors), FastAPI + LangGraph evals, EN/HI/PA + Hinglish triage, clinician SOAP briefs, stock-aware prescription OCR, and Socket.IO WebRTC video consults.",
     stack: ["LangChain", "Groq", "Cloudflare Vectorize", "React", "Express", "MongoDB"],
     metric: { value: "81 Vectors", label: "WHO/NIH Clinical KB" },
     github: "https://github.com/DivyanshuX9/NabhaSIH",
     liveUrl: "https://nabha-sih-frontend.onrender.com",
     image:
       "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-    side: "left",
+    side: "right",
     blogSlug: "/blog/nabha-what-happens-when-technology-stops-assuming",
   },
   {
-    num: "06",
+    num: "05",
     year: "2024 — 2026",
     tag: "Full-Stack · Transport Aggregation",
     category: "swe",
@@ -113,11 +98,11 @@ const allProjectsList: Project[] = [
     metric: { value: "5×", label: "Transport services unified" },
     github: "https://github.com/DivyanshuX9/RideHub",
     image: ridehubImg,
-    side: "right",
+    side: "left",
     blogSlug: "/blog/i-got-lost-in-chennai-then-i-built-ridehub",
   },
   {
-    num: "07",
+    num: "06",
     year: "2025 — 2026",
     tag: "Computer Vision · Weather-Adaptive AI",
     category: "ds",
@@ -129,11 +114,11 @@ const allProjectsList: Project[] = [
     github: "https://github.com/DivyanshuX9/Weather_Based_Traffic_signal_model",
     image:
       "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1200&q=80",
-    side: "left",
+    side: "right",
     blogSlug: "/blog/weather-based-traffic-signal-model",
   },
   {
-    num: "08",
+    num: "07",
     year: "2025 — 2026",
     tag: "Security · Field Encryption",
     category: "security",
@@ -145,11 +130,11 @@ const allProjectsList: Project[] = [
     github: "https://github.com/DivyanshuX9/RBAC-DocEncryption",
     image:
       "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-    side: "right",
+    side: "left",
     blogSlug: "/blog/encrypted-docs-audit-logs",
   },
   {
-    num: "09",
+    num: "08",
     year: "2025",
     tag: "Data Science · ML Forecasting",
     category: "ds",
@@ -161,7 +146,7 @@ const allProjectsList: Project[] = [
     github: "https://github.com/DivyanshuX9/Walmart-Sales-Prediction",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-    side: "left",
+    side: "right",
     blogSlug: "/blog/walmart-sales-model-stacking-vs-linear",
   },
 ];

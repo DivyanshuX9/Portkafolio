@@ -4,7 +4,14 @@ import yoloBadge from "@/assests/badges/yolo.png";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useQuery } from "@tanstack/react-query";
-import { eachDayOfInterval, formatDistanceToNow, startOfDay, startOfWeek, subDays } from "date-fns";
+import {
+  eachDayOfInterval,
+  format,
+  formatDistanceToNow,
+  startOfDay,
+  startOfWeek,
+  subDays,
+} from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Reveal } from "./Reveal";
 import "./github-contributions.css";
@@ -36,23 +43,31 @@ const githubUsername = import.meta.env.VITE_GITHUB_USERNAME ?? "DivyanshuX9";
 const githubApiBase = import.meta.env.VITE_GITHUB_API_BASE ?? "https://api.github.com";
 const githubContributionsApiUrl = `https://github-contributions-api.jogruber.de/v4/${githubUsername}`;
 
+const ONE_HOUR_MS = 60 * 60 * 1000;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const memoryCache = new Map<string, { at: number; data: unknown }>();
 const pendingRequests = new Map<string, Promise<unknown>>();
 
-function getLocalCache<T>(key: string, maxAgeMs: number = ONE_DAY_MS): T | null {
+function getLocalCacheEntry<T>(
+  key: string,
+  maxAgeMs: number = ONE_DAY_MS,
+): { data: T; at: number } | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && typeof parsed.at === "number" && Date.now() - parsed.at < maxAgeMs) {
-      return parsed.data as T;
+      return { data: parsed.data as T, at: parsed.at };
     }
   } catch {
     // ignore
   }
   return null;
+}
+
+function getLocalCache<T>(key: string, maxAgeMs: number = ONE_DAY_MS): T | null {
+  return getLocalCacheEntry<T>(key, maxAgeMs)?.data ?? null;
 }
 
 function setLocalCache<T>(key: string, data: T): void {
@@ -164,23 +179,36 @@ const defaultBadges: BadgeItem[] = [
 export function GithubContributions() {
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  const initialProfile = useMemo(() => {
-    const local = getLocalCache<{ profile: GitHubProfile; stars: number }>(
+  const initialProfileEntry = useMemo(() => {
+    const local = getLocalCacheEntry<{ profile: GitHubProfile; stars: number }>(
       `gh_profile_${githubUsername}`,
-      ONE_DAY_MS,
+      ONE_HOUR_MS,
     );
     if (local) return local;
     return {
-      profile: githubCacheSnapshot.profile as unknown as GitHubProfile,
-      stars: githubCacheSnapshot.stars,
+      data: {
+        profile: githubCacheSnapshot.profile as unknown as GitHubProfile,
+        stars: githubCacheSnapshot.stars,
+      },
+      at: githubCacheSnapshot.timestamp ?? 0,
     };
   }, []);
 
-  const initialContributions = useMemo(() => {
-    const local = getLocalCache<ContributionResponse>(`gh_contrib_${githubUsername}`, ONE_DAY_MS);
+  const initialProfile = initialProfileEntry.data;
+
+  const initialContribEntry = useMemo(() => {
+    const local = getLocalCacheEntry<ContributionResponse>(
+      `gh_contrib_${githubUsername}`,
+      ONE_HOUR_MS,
+    );
     if (local) return local;
-    return githubCacheSnapshot.contributions as unknown as ContributionResponse;
+    return {
+      data: githubCacheSnapshot.contributions as unknown as ContributionResponse,
+      at: githubCacheSnapshot.timestamp ?? 0,
+    };
   }, []);
+
+  const initialContributions = initialContribEntry.data;
 
   const badgesList: BadgeItem[] = useMemo(() => {
     const cachedBadges = (
@@ -253,7 +281,7 @@ export function GithubContributions() {
     queryFn: async () => {
       const cached = getLocalCache<{ profile: GitHubProfile; stars: number }>(
         `gh_profile_${githubUsername}`,
-        ONE_DAY_MS,
+        ONE_HOUR_MS,
       );
       if (cached) return cached;
 
@@ -263,17 +291,20 @@ export function GithubContributions() {
             `${githubApiBase}/users/${githubUsername}`,
             `gh_raw_profile_${githubUsername}`,
             githubCacheSnapshot.profile as unknown as GitHubProfile,
+            ONE_HOUR_MS,
           ),
           cachedJson<GitHubRepo[]>(
             `${githubApiBase}/users/${githubUsername}/repos?per_page=100&type=owner&sort=updated`,
             `gh_raw_repos_${githubUsername}`,
             [],
+            ONE_HOUR_MS,
           ),
         ]);
 
-        const stars = Array.isArray(repos)
-          ? repos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0)
-          : githubCacheSnapshot.stars;
+        const stars =
+          Array.isArray(repos) && repos.length > 0
+            ? repos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0)
+            : githubCacheSnapshot.stars;
 
         const result = { profile, stars };
         setLocalCache(`gh_profile_${githubUsername}`, result);
@@ -283,11 +314,12 @@ export function GithubContributions() {
       }
     },
     initialData: initialProfile,
-    staleTime: ONE_DAY_MS,
+    initialDataUpdatedAt: initialProfileEntry.at,
+    staleTime: ONE_HOUR_MS,
     gcTime: ONE_DAY_MS,
     refetchInterval: false,
     refetchOnWindowFocus: false,
-    refetchOnMount: false,
+    refetchOnMount: true,
     refetchOnReconnect: false,
     retry: 0,
   });
@@ -297,7 +329,7 @@ export function GithubContributions() {
     queryFn: async () => {
       const cached = getLocalCache<ContributionResponse>(
         `gh_contrib_${githubUsername}`,
-        ONE_DAY_MS,
+        ONE_HOUR_MS,
       );
       if (cached) return cached;
 
@@ -306,19 +338,41 @@ export function GithubContributions() {
           githubContributionsApiUrl,
           `gh_contrib_${githubUsername}`,
           githubCacheSnapshot.contributions as unknown as ContributionResponse,
+          ONE_HOUR_MS,
         );
-        setLocalCache(`gh_contrib_${githubUsername}`, res);
-        return res;
+        // Merge live public data with authenticated build-time snapshot so private contributions are preserved
+        const snapshotDays = new Map(
+          (
+            (githubCacheSnapshot.contributions as unknown as ContributionResponse)?.contributions ??
+            []
+          ).map((d) => [d.date, d]),
+        );
+        const mergedMap = new Map<string, ContributionDay>(snapshotDays);
+        for (const liveDay of res?.contributions ?? []) {
+          const snap = mergedMap.get(liveDay.date);
+          if (!snap || liveDay.count > snap.count) {
+            mergedMap.set(liveDay.date, liveDay);
+          }
+        }
+        const merged: ContributionResponse = {
+          total: res?.total ?? initialContributions.total,
+          contributions: Array.from(mergedMap.values()).sort((a, b) =>
+            a.date.localeCompare(b.date),
+          ),
+        };
+        setLocalCache(`gh_contrib_${githubUsername}`, merged);
+        return merged;
       } catch {
         return initialContributions;
       }
     },
     initialData: initialContributions,
-    staleTime: ONE_DAY_MS,
+    initialDataUpdatedAt: initialContribEntry.at,
+    staleTime: ONE_HOUR_MS,
     gcTime: ONE_DAY_MS,
     refetchInterval: false,
     refetchOnWindowFocus: false,
-    refetchOnMount: false,
+    refetchOnMount: true,
     refetchOnReconnect: false,
     retry: 0,
   });
@@ -352,15 +406,16 @@ export function GithubContributions() {
       };
     }
     const endDate = startOfDay(new Date());
-    const startDate = startOfWeek(subDays(endDate, 364), { weekStartsOn: 0 });
-    const days = eachDayOfInterval({ start: startDate, end: endDate });
+    const gridStartDate = startOfWeek(subDays(endDate, 364), { weekStartsOn: 0 });
+    const days = eachDayOfInterval({ start: gridStartDate, end: endDate });
+    const windowDays = eachDayOfInterval({ start: subDays(endDate, 364), end: endDate });
     const entries = new Map(contributionData?.contributions.map((day) => [day.date, day]) ?? []);
 
     const weeks: Array<Array<{ date: Date; count: number; level: number }>> = [];
 
     for (let index = 0; index < days.length; index += 7) {
       const week = days.slice(index, index + 7).map((date) => {
-        const key = date.toISOString().slice(0, 10);
+        const key = format(date, "yyyy-MM-dd");
         const entry = entries.get(key);
         return {
           date,
@@ -381,13 +436,14 @@ export function GithubContributions() {
       }
     });
 
-    const lastYearTotal = days.reduce((sum, date) => {
-      const entry = entries.get(date.toISOString().slice(0, 10));
-      return sum + (entry?.count ?? 0);
-    }, 0);
+    const windowEntries = windowDays.map((date) => {
+      const key = format(date, "yyyy-MM-dd");
+      return entries.get(key) ?? { date: key, count: 0, level: 0 };
+    });
 
-    const activeDays = contributionData?.contributions.filter((day) => day.count > 0).length ?? 0;
-    const peakDay = contributionData?.contributions.reduce<ContributionDay | null>((best, day) => {
+    const lastYearTotal = windowEntries.reduce((sum, day) => sum + day.count, 0);
+    const activeDays = windowEntries.filter((day) => day.count > 0).length;
+    const peakDay = windowEntries.reduce<ContributionDay | null>((best, day) => {
       if (!best || day.count > best.count) return day;
       return best;
     }, null);
@@ -398,7 +454,7 @@ export function GithubContributions() {
       lastYearTotal,
       activeDays,
       peakDay,
-      totalDays: contributionData?.contributions.length ?? 0,
+      totalDays: windowDays.length,
     };
   }, [contributionData, mounted]);
 
@@ -672,7 +728,7 @@ export function GithubContributions() {
                               className="github-contribution-week flex flex-col gap-0.5 lg:shrink-0"
                             >
                               {week.map((day) => {
-                                const iso = day.date.toISOString().slice(0, 10);
+                                const iso = format(day.date, "yyyy-MM-dd");
                                 const searchUrl = `https://github.com/search?q=author%3A${encodeURIComponent(githubUsername)}+committer-date%3A${encodeURIComponent(iso)}&type=commits`;
                                 return (
                                   <a

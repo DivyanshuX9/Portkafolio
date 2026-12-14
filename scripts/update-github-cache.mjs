@@ -132,20 +132,108 @@ async function fetchGitHubData() {
     console.warn(`[GitHub Cache] Repositories network fetch error: ${err.message}`);
   }
 
-  // 3. Contributions graph
+  // 3. Contributions graph (prefer GitHub GraphQL when token available for accurate public+private counts)
   let contributions = existingCache?.contributions || null;
-  try {
-    const contribRes = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${githubUsername}`,
-    );
-    if (contribRes.ok) {
-      contributions = await contribRes.json();
-      console.log(`[GitHub Cache] Contributions successfully fetched.`);
-    } else {
-      console.warn(`[GitHub Cache] Contributions fetch status: ${contribRes.status}`);
+  let contribFetched = false;
+
+  if (githubToken) {
+    try {
+      const levelMap = {
+        NONE: 0,
+        FIRST_QUARTILE: 1,
+        SECOND_QUARTILE: 2,
+        THIRD_QUARTILE: 3,
+        FOURTH_QUARTILE: 4,
+      };
+      const now = new Date();
+      const currentYear = now.getUTCFullYear();
+      const createdYear = profile?.created_at
+        ? new Date(profile.created_at).getUTCFullYear()
+        : 2024;
+      const years = [];
+      for (let y = createdYear; y <= currentYear; y++) years.push(y);
+
+      const yearAliases = years
+        .map(
+          (y) => `
+          y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") {
+            contributionCalendar {
+              totalContributions
+              weeks {
+                contributionDays {
+                  date
+                  contributionCount
+                  contributionLevel
+                }
+              }
+            }
+          }`,
+        )
+        .join("\n");
+
+      const gqlRes = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: {
+          ...headers,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          query: `query { user(login: "${githubUsername}") { ${yearAliases} } }`,
+        }),
+      });
+
+      if (gqlRes.ok) {
+        const gqlJson = await gqlRes.json();
+        const userNode = gqlJson?.data?.user;
+        if (userNode) {
+          const total = {};
+          const dayMap = new Map();
+          for (const y of years) {
+            const cal = userNode[`y${y}`]?.contributionCalendar;
+            if (!cal) continue;
+            total[String(y)] = cal.totalContributions ?? 0;
+            for (const week of cal.weeks || []) {
+              for (const day of week.contributionDays || []) {
+                dayMap.set(day.date, {
+                  date: day.date,
+                  count: day.contributionCount ?? 0,
+                  level: levelMap[day.contributionLevel] ?? 0,
+                });
+              }
+            }
+          }
+          const mergedDays = Array.from(dayMap.values()).sort((a, b) =>
+            a.date.localeCompare(b.date),
+          );
+          if (mergedDays.length > 0) {
+            contributions = { total, contributions: mergedDays };
+            contribFetched = true;
+            console.log(
+              `[GitHub Cache] GraphQL contributions fetched (${JSON.stringify(total)}).`,
+            );
+          }
+        }
+      }
+    } catch (err) {
+      console.warn(`[GitHub Cache] GraphQL contributions error: ${err.message}`);
     }
-  } catch (err) {
-    console.warn(`[GitHub Cache] Contributions network fetch error: ${err.message}`);
+  }
+
+  if (!contribFetched) {
+    try {
+      const contribRes = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${githubUsername}`,
+      );
+      if (contribRes.ok) {
+        contributions = await contribRes.json();
+        contribFetched = true;
+        console.log(`[GitHub Cache] Contributions successfully fetched via fallback API.`);
+      } else {
+        console.warn(`[GitHub Cache] Contributions fetch status: ${contribRes.status}`);
+      }
+    } catch (err) {
+      console.warn(`[GitHub Cache] Contributions network fetch error: ${err.message}`);
+    }
   }
 
   // 4. Badges / Achievements data
@@ -209,7 +297,7 @@ async function fetchGitHubData() {
           const count = multMatch ? parseInt(multMatch[2], 10) : 1;
           const existing = badges.find((b) => b.name?.toLowerCase() === name.toLowerCase());
           if (existing) {
-            existing.count = count;
+            existing.count = Math.max(existing.count || 1, count);
           } else {
             badges.push({
               id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
@@ -233,9 +321,12 @@ async function fetchGitHubData() {
 
   const reposCount = Array.isArray(repos) ? repos.length : (existingCache?.reposCount ?? 33);
 
+  const anyFetched = Boolean(contribFetched || Array.isArray(repos));
   const payload = {
-    updatedAt: new Date().toISOString(),
-    timestamp: Date.now(),
+    updatedAt: anyFetched
+      ? new Date().toISOString()
+      : (existingCache?.updatedAt ?? new Date().toISOString()),
+    timestamp: anyFetched ? Date.now() : (existingCache?.timestamp ?? Date.now()),
     username: githubUsername,
     profile: profile ||
       existingCache?.profile || {

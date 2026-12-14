@@ -29,9 +29,9 @@ function ProjectsPage() {
           eyebrow="Projects"
           breadcrumb={[{ label: "Home", href: "/" }, { label: "Projects" }]}
           title="SWE, Applied AI, and Security systems."
-          description="Nine production, research, and hackathon systems built from real constraints — from monocular clinical gait deep learning, lower-body pose ensembles, and local-first AIOps to geospatial microservices, clinical RAG, and field-level encryption."
+          description="Eight production, research, and hackathon systems built from real constraints — from monocular clinical gait deep learning, lower-body pose ensembles, and local-first AIOps to clinical RAG, transport aggregation, and field-level encryption."
           stats={[
-            { label: "Total Projects", value: "9 Shipped", badgeType: "projects" },
+            { label: "Total Projects", value: "8 Shipped", badgeType: "projects" },
             { label: "SIH 2025", value: "Qualifier", badgeType: "sih" },
             { label: "Core Stack", value: "Next.js · PyTorch · LangChain", badgeType: "stack" },
             { label: "Domains", value: "SWE · AI · AIOps · Security", badgeType: "node" },
